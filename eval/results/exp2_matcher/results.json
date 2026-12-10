@@ -1,0 +1,107 @@
+{
+  "scenarios": 30,
+  "bases": [
+    "openai-stream",
+    "anthropic-stream",
+    "openai-bug(3x same write)"
+  ],
+  "perturbations": [
+    "P1 exact",
+    "P2 key-order",
+    "P3 volatile fields",
+    "P4 new tool-call ids",
+    "P5 args re-serialized",
+    "P6 prompt micro-edit",
+    "P7 tool-output drift",
+    "P8 noise combo (P2+P3+P4+P5)",
+    "P9 noise + prompt edit",
+    "P10 semantic change (must miss)"
+  ],
+  "configs": {
+    "strict hash": {
+      "pos": 429,
+      "hit": 176,
+      "wrong": 0,
+      "neg": 41,
+      "false_hit": 0,
+      "writes": 70,
+      "leak": 35,
+      "prompt_pos": 44,
+      "prompt_hit": 0,
+      "hit_rate": 0.41025641025641024,
+      "prompt_edit_hit_rate": 0.0,
+      "false_hit_rate": 0.0,
+      "write_leak_rate_naive_policy": 0.5
+    },
+    "canonical": {
+      "pos": 429,
+      "hit": 356,
+      "wrong": 0,
+      "neg": 41,
+      "false_hit": 0,
+      "writes": 70,
+      "leak": 7,
+      "prompt_pos": 44,
+      "prompt_hit": 0,
+      "hit_rate": 0.8298368298368298,
+      "prompt_edit_hit_rate": 0.0,
+      "false_hit_rate": 0.0,
+      "write_leak_rate_naive_policy": 0.1
+    },
+    "3-level + cursor": {
+      "pos": 429,
+      "hit": 429,
+      "wrong": 0,
+      "neg": 41,
+      "false_hit": 0,
+      "writes": 70,
+      "leak": 7,
+      "prompt_pos": 44,
+      "prompt_hit": 44,
+      "hit_rate": 1.0,
+      "prompt_edit_hit_rate": 1.0,
+      "false_hit_rate": 0.0,
+      "write_leak_rate_naive_policy": 0.1
+    }
+  },
+  "per_perturbation_hit_rate": {
+    "strict hash": {
+      "P1 exact": 1.0,
+      "P2 key-order": 0.0,
+      "P3 volatile fields": 0.0,
+      "P4 new tool-call ids": 0.5957446808510638,
+      "P5 args re-serialized": 0.8936170212765957,
+      "P6 prompt micro-edit": 0.5319148936170213,
+      "P7 tool-output drift": 0.5957446808510638,
+      "P8 noise combo (P2+P3+P4+P5)": 0.0,
+      "P9 noise + prompt edit": 0.0,
+      "P10 semantic change (must miss)": 1.0
+    },
+    "canonical": {
+      "P1 exact": 1.0,
+      "P2 key-order": 1.0,
+      "P3 volatile fields": 1.0,
+      "P4 new tool-call ids": 1.0,
+      "P5 args re-serialized": 0.8936170212765957,
+      "P6 prompt micro-edit": 0.5319148936170213,
+      "P7 tool-output drift": 0.5957446808510638,
+      "P8 noise combo (P2+P3+P4+P5)": 0.8936170212765957,
+      "P9 noise + prompt edit": 0.5319148936170213,
+      "P10 semantic change (must miss)": 1.0
+    },
+    "3-level + cursor": {
+      "P1 exact": 1.0,
+      "P2 key-order": 1.0,
+      "P3 volatile fields": 1.0,
+      "P4 new tool-call ids": 1.0,
+      "P5 args re-serialized": 1.0,
+      "P6 prompt micro-edit": 1.0,
+      "P7 tool-output drift": 1.0,
+      "P8 noise combo (P2+P3+P4+P5)": 1.0,
+      "P9 noise + prompt edit": 1.0,
+      "P10 semantic change (must miss)": 1.0
+    }
+  },
+  "ours_session_write_calls": 70,
+  "ours_session_writes_forwarded": 0
+}

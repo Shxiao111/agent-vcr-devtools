@@ -1,0 +1,58 @@
+{
+  "config": {
+    "mock_ttft_ms": 150,
+    "mock_tps": 60,
+    "max_tokens": 32
+  },
+  "levels": {
+    "1": {
+      "n": 30,
+      "direct_ttft_p50": 152.3,
+      "proxy_ttft_p50": 153.47,
+      "direct_ttft_p95": 153.53,
+      "proxy_ttft_p95": 154.57,
+      "direct_total_p50": 713.07,
+      "proxy_total_p50": 715.12,
+      "overhead_ttft_p50_ms": 1.17,
+      "overhead_ttft_p95_ms": 1.04
+    },
+    "10": {
+      "n": 40,
+      "direct_ttft_p50": 153.79,
+      "proxy_ttft_p50": 159.98,
+      "direct_ttft_p95": 161.42,
+      "proxy_ttft_p95": 166.68,
+      "direct_total_p50": 720.1,
+      "proxy_total_p50": 724.57,
+      "overhead_ttft_p50_ms": 6.2,
+      "overhead_ttft_p95_ms": 5.26
+    },
+    "30": {
+      "n": 120,
+      "direct_ttft_p50": 161.31,
+      "proxy_ttft_p50": 165.21,
+      "direct_ttft_p95": 185.87,
+      "proxy_ttft_p95": 201.19,
+      "direct_total_p50": 723.75,
+      "proxy_total_p50": 729.26,
+      "overhead_ttft_p50_ms": 3.9,
+      "overhead_ttft_p95_ms": 15.32
+    }
+  },
+  "proxy_rss_idle_mb": 60.6,
+  "proxy_rss_peak_mb": 77.6,
+  "mcp_stdio": {
+    "n": 200,
+    "direct_p50": 0.61,
+    "proxy_p50": 2.43,
+    "direct_p95": 1.01,
+    "proxy_p95": 2.92
+  },
+  "ui_cold_start_s": [
+    1.686,
+    1.686,
+    1.694
+  ],
+  "ui_cold_start_p50_s": 1.686,
+  "ui_rss_mb": 66.2
+}

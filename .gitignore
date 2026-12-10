@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+web/dist/
+src/agentvcr/server/static/*
+!src/agentvcr/server/static/.gitkeep
+.agentvcr/
+*.db
+*.db-wal
+*.db-shm
+eval/data/
+.env
+.pytest_cache/
+web/tsconfig.tsbuildinfo

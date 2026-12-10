@@ -1,0 +1,2324 @@
+{
+  "n_traces": 99,
+  "n_step_labeled": 80,
+  "n_mode_labeled": 18,
+  "classes": [
+    "FM-1.1",
+    "FM-1.2",
+    "FM-1.3",
+    "FM-1.5",
+    "FM-2.1",
+    "FM-2.2",
+    "FM-2.3",
+    "FM-2.4",
+    "FM-2.5",
+    "FM-2.6",
+    "FM-3.2",
+    "FM-3.3"
+  ],
+  "step_localization": {
+    "random step (expected)": [
+      0.078,
+      0.234
+    ],
+    "always last step": [
+      0.062,
+      0.062
+    ],
+    "always first non-human step": [
+      0.113,
+      0.113
+    ],
+    "L1 rules (0 tokens)": [
+      0.125,
+      0.275
+    ]
+  },
+  "agent_accuracy": {
+    "L1 rules": 0.237
+  },
+  "macro_f1": {
+    "L1 rules": 0.072,
+    "majority label (FM-3.2) for all": 0.07
+  },
+  "mean_prompt_tokens": {
+    "raw_json": 15548,
+    "l1_anchored_compressed": 1715
+  },
+  "token_reduction": 0.89,
+  "l1_ms_p50": 3.93,
+  "llm_runs": false,
+  "rows": [
+    {
+      "id": "mast_000",
+      "source": "MAST",
+      "steps": 29,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.5",
+        "FM-2.5"
+      ],
+      "l1_ms": 7.36,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 20,
+      "l1_top3": [
+        20,
+        21,
+        24
+      ],
+      "l1_agent": "Execution failed. Traceback:",
+      "raw_tokens": 8577,
+      "compressed_tokens": 2163
+    },
+    {
+      "id": "mast_001",
+      "source": "MAST",
+      "steps": 165,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.5",
+        "FM-2.5"
+      ],
+      "l1_ms": 905.93,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 24,
+      "l1_top3": [
+        24,
+        26,
+        28
+      ],
+      "l1_agent": "log",
+      "raw_tokens": 73707,
+      "compressed_tokens": 4893
+    },
+    {
+      "id": "mast_002",
+      "source": "MAST",
+      "steps": 6,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.5",
+        "FM-2.5"
+      ],
+      "l1_ms": 1.75,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 2,
+      "l1_top3": [
+        2,
+        1,
+        3
+      ],
+      "l1_agent": "log",
+      "raw_tokens": 2566,
+      "compressed_tokens": 810
+    },
+    {
+      "id": "mast_003",
+      "source": "MAST",
+      "steps": 152,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.2",
+        "FM-1.3",
+        "FM-1.5",
+        "FM-2.1",
+        "FM-2.3",
+        "FM-2.4",
+        "FM-2.6",
+        "FM-3.2"
+      ],
+      "l1_ms": 309.69,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 40,
+      "l1_top3": [
+        40,
+        41,
+        53
+      ],
+      "l1_agent": "Codes:",
+      "raw_tokens": 83100,
+      "compressed_tokens": 4243
+    },
+    {
+      "id": "mast_004",
+      "source": "MAST",
+      "steps": 2,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.2",
+        "FM-1.3",
+        "FM-1.5",
+        "FM-2.1",
+        "FM-2.3",
+        "FM-2.4",
+        "FM-2.6",
+        "FM-3.2"
+      ],
+      "l1_ms": 0.34,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1002,
+      "compressed_tokens": 290
+    },
+    {
+      "id": "mast_005",
+      "source": "MAST",
+      "steps": 45,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-3.2"
+      ],
+      "l1_ms": 17.23,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP"
+      ],
+      "l1_fm": [
+        "FM-1.3"
+      ],
+      "l1_top1": 30,
+      "l1_top3": [
+        30,
+        31,
+        29
+      ],
+      "l1_agent": "Response from Supervisor Agent",
+      "raw_tokens": 11037,
+      "compressed_tokens": 2421
+    },
+    {
+      "id": "mast_006",
+      "source": "MAST",
+      "steps": 30,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-3.2"
+      ],
+      "l1_ms": 30.52,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 2,
+      "l1_top3": [
+        2,
+        24,
+        1
+      ],
+      "l1_agent": "log",
+      "raw_tokens": 13318,
+      "compressed_tokens": 1868
+    },
+    {
+      "id": "mast_007",
+      "source": "MAST",
+      "steps": 5,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-3.2"
+      ],
+      "l1_ms": 1.25,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 2,
+      "l1_top3": [
+        2,
+        1,
+        3
+      ],
+      "l1_agent": "log",
+      "raw_tokens": 2128,
+      "compressed_tokens": 771
+    },
+    {
+      "id": "mast_008",
+      "source": "MAST",
+      "steps": 152,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-2.6"
+      ],
+      "l1_ms": 312.67,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 40,
+      "l1_top3": [
+        40,
+        41,
+        53
+      ],
+      "l1_agent": "Codes:",
+      "raw_tokens": 83100,
+      "compressed_tokens": 4243
+    },
+    {
+      "id": "mast_009",
+      "source": "MAST",
+      "steps": 2,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-2.6"
+      ],
+      "l1_ms": 0.55,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1386,
+      "compressed_tokens": 290
+    },
+    {
+      "id": "mast_010",
+      "source": "MAST",
+      "steps": 390,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.1",
+        "FM-2.2",
+        "FM-2.3",
+        "FM-3.2"
+      ],
+      "l1_ms": 4937.71,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 58,
+      "l1_top3": [
+        58,
+        111,
+        124
+      ],
+      "l1_agent": "log",
+      "raw_tokens": 181552,
+      "compressed_tokens": 5391
+    },
+    {
+      "id": "mast_011",
+      "source": "MAST",
+      "steps": 45,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.1",
+        "FM-2.2",
+        "FM-2.3",
+        "FM-3.2"
+      ],
+      "l1_ms": 13.01,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        18,
+        19
+      ],
+      "l1_agent": "Response from send_message API",
+      "raw_tokens": 11145,
+      "compressed_tokens": 2698
+    },
+    {
+      "id": "mast_012",
+      "source": "MAST",
+      "steps": 8,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.1",
+        "FM-2.2",
+        "FM-2.3",
+        "FM-3.2"
+      ],
+      "l1_ms": 2.82,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        5,
+        2
+      ],
+      "l1_agent": "log",
+      "raw_tokens": 3489,
+      "compressed_tokens": 1142
+    },
+    {
+      "id": "mast_013",
+      "source": "MAST",
+      "steps": 158,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-2.2",
+        "FM-3.2"
+      ],
+      "l1_ms": 377.22,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 39,
+      "l1_top3": [
+        39,
+        47,
+        48
+      ],
+      "l1_agent": "Codes:",
+      "raw_tokens": 85519,
+      "compressed_tokens": 5076
+    },
+    {
+      "id": "mast_014",
+      "source": "MAST",
+      "steps": 2,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-2.2",
+        "FM-3.2"
+      ],
+      "l1_ms": 0.32,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 944,
+      "compressed_tokens": 290
+    },
+    {
+      "id": "mast_015",
+      "source": "MAST",
+      "steps": 187,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.1",
+        "FM-3.2",
+        "FM-3.3"
+      ],
+      "l1_ms": 522.43,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 29,
+      "l1_top3": [
+        29,
+        36,
+        37
+      ],
+      "l1_agent": "Parameters:",
+      "raw_tokens": 84779,
+      "compressed_tokens": 5827
+    },
+    {
+      "id": "mast_016",
+      "source": "MAST",
+      "steps": 8,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.1",
+        "FM-3.2",
+        "FM-3.3"
+      ],
+      "l1_ms": 0.93,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 2157,
+      "compressed_tokens": 477
+    },
+    {
+      "id": "mast_017",
+      "source": "MAST",
+      "steps": 32,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [
+        "FM-1.1",
+        "FM-3.2",
+        "FM-3.3"
+      ],
+      "l1_ms": 16.9,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 16170,
+      "compressed_tokens": 1235
+    },
+    {
+      "id": "mast_018",
+      "source": "MAST",
+      "steps": 33,
+      "gt_step": null,
+      "gt_agent": null,
+      "gt_fm": [],
+      "l1_ms": 33.04,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED"
+      ],
+      "l1_fm": [
+        "FM-1.5"
+      ],
+      "l1_top1": 32,
+      "l1_top3": [
+        32,
+        31,
+        33
+      ],
+      "l1_agent": "Metadata:",
+      "raw_tokens": 12936,
+      "compressed_tokens": 1635
+    },
+    {
+      "id": "ww_hand_46",
+      "source": "WhoWhen-hand",
+      "steps": 130,
+      "gt_step": 33,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 144.41,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.5",
+        "FM-3.2"
+      ],
+      "l1_top1": 34,
+      "l1_top3": [
+        34,
+        44,
+        49
+      ],
+      "l1_agent": "Orchestrator (thought)",
+      "raw_tokens": 44858,
+      "compressed_tokens": 4530
+    },
+    {
+      "id": "ww_hand_16",
+      "source": "WhoWhen-hand",
+      "steps": 21,
+      "gt_step": 16,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 6.96,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 21,
+      "l1_top3": [
+        21,
+        20,
+        22
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 8978,
+      "compressed_tokens": 1034
+    },
+    {
+      "id": "ww_hand_10",
+      "source": "WhoWhen-hand",
+      "steps": 44,
+      "gt_step": 10,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 20.44,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 32,
+      "l1_top3": [
+        32,
+        44,
+        31
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 16143,
+      "compressed_tokens": 1902
+    },
+    {
+      "id": "ww_hand_52",
+      "source": "WhoWhen-hand",
+      "steps": 21,
+      "gt_step": 5,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 5.44,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 21,
+      "l1_top3": [
+        21,
+        20,
+        22
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 7322,
+      "compressed_tokens": 1005
+    },
+    {
+      "id": "ww_hand_25",
+      "source": "WhoWhen-hand",
+      "steps": 20,
+      "gt_step": 19,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 5.33,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 7742,
+      "compressed_tokens": 856
+    },
+    {
+      "id": "ww_hand_23",
+      "source": "WhoWhen-hand",
+      "steps": 74,
+      "gt_step": 9,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 45.74,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 18,
+      "l1_top3": [
+        18,
+        9,
+        44
+      ],
+      "l1_agent": "Orchestrator (-> WebSurfer)",
+      "raw_tokens": 22838,
+      "compressed_tokens": 3386
+    },
+    {
+      "id": "ww_hand_22",
+      "source": "WhoWhen-hand",
+      "steps": 24,
+      "gt_step": 5,
+      "gt_agent": "FileSurfer",
+      "gt_fm": [],
+      "l1_ms": 5.66,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 20,
+      "l1_top3": [
+        20,
+        21,
+        24
+      ],
+      "l1_agent": "FileSurfer",
+      "raw_tokens": 7928,
+      "compressed_tokens": 1429
+    },
+    {
+      "id": "ww_hand_17",
+      "source": "WhoWhen-hand",
+      "steps": 37,
+      "gt_step": 9,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 14.9,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 19,
+      "l1_top3": [
+        19,
+        37,
+        18
+      ],
+      "l1_agent": "Orchestrator (-> WebSurfer)",
+      "raw_tokens": 13773,
+      "compressed_tokens": 1744
+    },
+    {
+      "id": "ww_hand_6",
+      "source": "WhoWhen-hand",
+      "steps": 8,
+      "gt_step": 6,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 1.28,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 5,
+      "l1_top3": [
+        5,
+        4,
+        6
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 2915,
+      "compressed_tokens": 821
+    },
+    {
+      "id": "ww_hand_15",
+      "source": "WhoWhen-hand",
+      "steps": 129,
+      "gt_step": 9,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 147.73,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED"
+      ],
+      "l1_fm": [
+        "FM-1.5"
+      ],
+      "l1_top1": 129,
+      "l1_top3": [
+        129,
+        128,
+        130
+      ],
+      "l1_agent": "Orchestrator (termination condition)",
+      "raw_tokens": 42243,
+      "compressed_tokens": 4117
+    },
+    {
+      "id": "ww_hand_49",
+      "source": "WhoWhen-hand",
+      "steps": 16,
+      "gt_step": 13,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 6.8,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 11537,
+      "compressed_tokens": 784
+    },
+    {
+      "id": "ww_hand_40",
+      "source": "WhoWhen-hand",
+      "steps": 17,
+      "gt_step": 17,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 5.04,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 17,
+      "l1_top3": [
+        17,
+        16,
+        18
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 8385,
+      "compressed_tokens": 928
+    },
+    {
+      "id": "ww_hand_14",
+      "source": "WhoWhen-hand",
+      "steps": 32,
+      "gt_step": 15,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 13.06,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 17126,
+      "compressed_tokens": 1226
+    },
+    {
+      "id": "ww_hand_43",
+      "source": "WhoWhen-hand",
+      "steps": 16,
+      "gt_step": 13,
+      "gt_agent": "Assistant",
+      "gt_fm": [],
+      "l1_ms": 2.69,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 4867,
+      "compressed_tokens": 742
+    },
+    {
+      "id": "ww_hand_34",
+      "source": "WhoWhen-hand",
+      "steps": 5,
+      "gt_step": 5,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 1.52,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 5,
+      "l1_top3": [
+        5,
+        4,
+        6
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 3848,
+      "compressed_tokens": 613
+    },
+    {
+      "id": "ww_hand_11",
+      "source": "WhoWhen-hand",
+      "steps": 130,
+      "gt_step": 25,
+      "gt_agent": "Websurfer",
+      "gt_fm": [],
+      "l1_ms": 122.91,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED",
+        "REPEATED_CALL_LOOP"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-1.5"
+      ],
+      "l1_top1": 9,
+      "l1_top3": [
+        9,
+        13,
+        56
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 32606,
+      "compressed_tokens": 5474
+    },
+    {
+      "id": "ww_hand_7",
+      "source": "WhoWhen-hand",
+      "steps": 25,
+      "gt_step": 9,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 8.51,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 25,
+      "l1_top3": [
+        25,
+        24,
+        26
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 10297,
+      "compressed_tokens": 1134
+    },
+    {
+      "id": "ww_hand_50",
+      "source": "WhoWhen-hand",
+      "steps": 113,
+      "gt_step": 6,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 103.75,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 113,
+      "l1_top3": [
+        113,
+        112,
+        114
+      ],
+      "l1_agent": "Orchestrator (thought)",
+      "raw_tokens": 37301,
+      "compressed_tokens": 3605
+    },
+    {
+      "id": "ww_hand_21",
+      "source": "WhoWhen-hand",
+      "steps": 25,
+      "gt_step": 5,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 7.32,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 25,
+      "l1_top3": [
+        25,
+        24,
+        26
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 9299,
+      "compressed_tokens": 1176
+    },
+    {
+      "id": "ww_hand_56",
+      "source": "WhoWhen-hand",
+      "steps": 129,
+      "gt_step": 5,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 166.16,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED"
+      ],
+      "l1_fm": [
+        "FM-1.5"
+      ],
+      "l1_top1": 25,
+      "l1_top3": [
+        25,
+        35,
+        47
+      ],
+      "l1_agent": "Orchestrator (thought)",
+      "raw_tokens": 48706,
+      "compressed_tokens": 6006
+    },
+    {
+      "id": "ww_hand_39",
+      "source": "WhoWhen-hand",
+      "steps": 49,
+      "gt_step": 31,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 24.36,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 9,
+      "l1_top3": [
+        9,
+        10,
+        30
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 16177,
+      "compressed_tokens": 3088
+    },
+    {
+      "id": "ww_hand_47",
+      "source": "WhoWhen-hand",
+      "steps": 67,
+      "gt_step": 52,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 20.97,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP"
+      ],
+      "l1_fm": [
+        "FM-1.3"
+      ],
+      "l1_top1": 25,
+      "l1_top3": [
+        25,
+        24,
+        26
+      ],
+      "l1_agent": "FileSurfer",
+      "raw_tokens": 13937,
+      "compressed_tokens": 2590
+    },
+    {
+      "id": "ww_hand_41",
+      "source": "WhoWhen-hand",
+      "steps": 83,
+      "gt_step": 9,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 62.35,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 59,
+      "l1_top3": [
+        59,
+        65,
+        3
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 28122,
+      "compressed_tokens": 4971
+    },
+    {
+      "id": "ww_hand_20",
+      "source": "WhoWhen-hand",
+      "steps": 67,
+      "gt_step": 4,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 53.37,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 33,
+      "l1_top3": [
+        33,
+        44,
+        67
+      ],
+      "l1_agent": "FileSurfer",
+      "raw_tokens": 34782,
+      "compressed_tokens": 2712
+    },
+    {
+      "id": "ww_hand_33",
+      "source": "WhoWhen-hand",
+      "steps": 9,
+      "gt_step": 9,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 1.74,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 9,
+      "l1_top3": [
+        9,
+        8,
+        10
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 4453,
+      "compressed_tokens": 702
+    },
+    {
+      "id": "ww_hand_44",
+      "source": "WhoWhen-hand",
+      "steps": 124,
+      "gt_step": 40,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 115.6,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED",
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-1.5",
+        "FM-3.2"
+      ],
+      "l1_top1": 28,
+      "l1_top3": [
+        28,
+        77,
+        9
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 35209,
+      "compressed_tokens": 5377
+    },
+    {
+      "id": "ww_hand_35",
+      "source": "WhoWhen-hand",
+      "steps": 44,
+      "gt_step": 13,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 19.92,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 44,
+      "l1_top3": [
+        44,
+        43,
+        45
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 14206,
+      "compressed_tokens": 1690
+    },
+    {
+      "id": "ww_hand_26",
+      "source": "WhoWhen-hand",
+      "steps": 33,
+      "gt_step": 33,
+      "gt_agent": "FileSurfer",
+      "gt_fm": [],
+      "l1_ms": 8.5,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 21,
+      "l1_top3": [
+        21,
+        14,
+        33
+      ],
+      "l1_agent": "FileSurfer",
+      "raw_tokens": 8526,
+      "compressed_tokens": 2073
+    },
+    {
+      "id": "ww_hand_55",
+      "source": "WhoWhen-hand",
+      "steps": 40,
+      "gt_step": 19,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 13.73,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 12256,
+      "compressed_tokens": 1397
+    },
+    {
+      "id": "ww_hand_32",
+      "source": "WhoWhen-hand",
+      "steps": 12,
+      "gt_step": 7,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 2.04,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 4283,
+      "compressed_tokens": 619
+    },
+    {
+      "id": "ww_hand_54",
+      "source": "WhoWhen-hand",
+      "steps": 19,
+      "gt_step": 16,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 4.01,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 5275,
+      "compressed_tokens": 803
+    },
+    {
+      "id": "ww_hand_1",
+      "source": "WhoWhen-hand",
+      "steps": 29,
+      "gt_step": 13,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 8.36,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 29,
+      "l1_top3": [
+        29,
+        28,
+        30
+      ],
+      "l1_agent": "WebSurfer",
+      "raw_tokens": 8824,
+      "compressed_tokens": 1239
+    },
+    {
+      "id": "ww_hand_31",
+      "source": "WhoWhen-hand",
+      "steps": 32,
+      "gt_step": 10,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 8.84,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 9084,
+      "compressed_tokens": 1151
+    },
+    {
+      "id": "ww_hand_9",
+      "source": "WhoWhen-hand",
+      "steps": 95,
+      "gt_step": 26,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 81.9,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 76,
+      "l1_top3": [
+        76,
+        75,
+        77
+      ],
+      "l1_agent": "Orchestrator (thought)",
+      "raw_tokens": 32086,
+      "compressed_tokens": 3182
+    },
+    {
+      "id": "ww_hand_3",
+      "source": "WhoWhen-hand",
+      "steps": 93,
+      "gt_step": 33,
+      "gt_agent": "WebSurfer",
+      "gt_fm": [],
+      "l1_ms": 86.68,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 15,
+      "l1_top3": [
+        15,
+        93,
+        14
+      ],
+      "l1_agent": "Orchestrator (-> WebSurfer)",
+      "raw_tokens": 30909,
+      "compressed_tokens": 3376
+    },
+    {
+      "id": "ww_hand_45",
+      "source": "WhoWhen-hand",
+      "steps": 21,
+      "gt_step": 21,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 4.65,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 21,
+      "l1_top3": [
+        21,
+        20,
+        22
+      ],
+      "l1_agent": "Orchestrator (thought)",
+      "raw_tokens": 6973,
+      "compressed_tokens": 1024
+    },
+    {
+      "id": "ww_hand_19",
+      "source": "WhoWhen-hand",
+      "steps": 69,
+      "gt_step": 51,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 49.33,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 69,
+      "l1_top3": [
+        69,
+        68,
+        70
+      ],
+      "l1_agent": "Orchestrator (termination condition)",
+      "raw_tokens": 25453,
+      "compressed_tokens": 2363
+    },
+    {
+      "id": "ww_hand_36",
+      "source": "WhoWhen-hand",
+      "steps": 91,
+      "gt_step": 10,
+      "gt_agent": "Orchestrator",
+      "gt_fm": [],
+      "l1_ms": 83.04,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 46,
+      "l1_top3": [
+        46,
+        45,
+        47
+      ],
+      "l1_agent": "Orchestrator (thought)",
+      "raw_tokens": 35450,
+      "compressed_tokens": 2884
+    },
+    {
+      "id": "ww_hand_13",
+      "source": "WhoWhen-hand",
+      "steps": 53,
+      "gt_step": 13,
+      "gt_agent": "Websurfer",
+      "gt_fm": [],
+      "l1_ms": 25.46,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP"
+      ],
+      "l1_fm": [
+        "FM-1.3"
+      ],
+      "l1_top1": 11,
+      "l1_top3": [
+        11,
+        10,
+        12
+      ],
+      "l1_agent": "Orchestrator (-> WebSurfer)",
+      "raw_tokens": 15588,
+      "compressed_tokens": 2103
+    },
+    {
+      "id": "ww_hand_53",
+      "source": "WhoWhen-hand",
+      "steps": 28,
+      "gt_step": 25,
+      "gt_agent": "Assistant",
+      "gt_fm": [],
+      "l1_ms": 7.85,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 8409,
+      "compressed_tokens": 1106
+    },
+    {
+      "id": "ww_algo_96",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 2,
+      "gt_agent": "Data_Retrieval_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.62,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        6,
+        2
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 2702,
+      "compressed_tokens": 1178
+    },
+    {
+      "id": "ww_algo_73",
+      "source": "WhoWhen-algo",
+      "steps": 7,
+      "gt_step": 2,
+      "gt_agent": "VideoAnalysis_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.42,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1435,
+      "compressed_tokens": 492
+    },
+    {
+      "id": "ww_algo_24",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 1,
+      "gt_agent": "PythonDebugging_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.75,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 1,
+      "l1_top3": [
+        1,
+        2
+      ],
+      "l1_agent": "PythonDebugging_Expert",
+      "raw_tokens": 2157,
+      "compressed_tokens": 806
+    },
+    {
+      "id": "ww_algo_110",
+      "source": "WhoWhen-algo",
+      "steps": 9,
+      "gt_step": 6,
+      "gt_agent": "Verification_Expert",
+      "gt_fm": [],
+      "l1_ms": 3.78,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 5,
+      "l1_top3": [
+        5,
+        6,
+        4
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 13038,
+      "compressed_tokens": 1099
+    },
+    {
+      "id": "ww_algo_109",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 2,
+      "gt_agent": "Verification_Expert",
+      "gt_fm": [],
+      "l1_ms": 2.81,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.5",
+        "FM-3.2"
+      ],
+      "l1_top1": 5,
+      "l1_top3": [
+        5,
+        7,
+        9
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 6959,
+      "compressed_tokens": 1544
+    },
+    {
+      "id": "ww_algo_29",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 4,
+      "gt_agent": "WebServing_Expert",
+      "gt_fm": [],
+      "l1_ms": 3.93,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 5,
+      "l1_top3": [
+        5,
+        6,
+        7
+      ],
+      "l1_agent": "Validation_Expert",
+      "raw_tokens": 5543,
+      "compressed_tokens": 1301
+    },
+    {
+      "id": "ww_algo_11",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 7,
+      "gt_agent": "InformationVerification_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.65,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 8,
+      "l1_top3": [
+        8,
+        9,
+        7
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 3474,
+      "compressed_tokens": 941
+    },
+    {
+      "id": "ww_algo_26",
+      "source": "WhoWhen-algo",
+      "steps": 9,
+      "gt_step": 4,
+      "gt_agent": "WomenInComputerScienceHistory_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.93,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 4057,
+      "compressed_tokens": 558
+    },
+    {
+      "id": "ww_algo_83",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 9,
+      "gt_agent": "DataAnalysis_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.27,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        10,
+        2
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 2821,
+      "compressed_tokens": 1142
+    },
+    {
+      "id": "ww_algo_25",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 5,
+      "gt_agent": "ModelEvaluation_Interpretation_Expert",
+      "gt_fm": [],
+      "l1_ms": 2.31,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        6,
+        2
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 6014,
+      "compressed_tokens": 1452
+    },
+    {
+      "id": "ww_algo_55",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 6,
+      "gt_agent": "WebServing_Expert",
+      "gt_fm": [],
+      "l1_ms": 5.54,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 6,
+      "l1_top3": [
+        6,
+        7,
+        10
+      ],
+      "l1_agent": "WebServing_Expert",
+      "raw_tokens": 5523,
+      "compressed_tokens": 1236
+    },
+    {
+      "id": "ww_algo_15",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 7,
+      "gt_agent": "Boggle_Board_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.65,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 6,
+      "l1_top3": [
+        6,
+        5,
+        7
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 3565,
+      "compressed_tokens": 934
+    },
+    {
+      "id": "ww_algo_79",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 2,
+      "gt_agent": "WaybackMachine_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.44,
+      "l1_codes": [
+        "MAX_STEPS_EXCEEDED",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.5",
+        "FM-3.2"
+      ],
+      "l1_top1": 5,
+      "l1_top3": [
+        5,
+        4,
+        6
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 3953,
+      "compressed_tokens": 1054
+    },
+    {
+      "id": "ww_algo_103",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 4,
+      "gt_agent": "DataVerification_Expert",
+      "gt_fm": [],
+      "l1_ms": 3.79,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 1,
+      "l1_top3": [
+        1,
+        5,
+        2
+      ],
+      "l1_agent": "Eateries_Expert",
+      "raw_tokens": 6943,
+      "compressed_tokens": 1269
+    },
+    {
+      "id": "ww_algo_7",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 6,
+      "gt_agent": "ScientificPaperAnalysis_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.53,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 6,
+      "l1_top3": [
+        6,
+        8,
+        9
+      ],
+      "l1_agent": "ScientificPaperAnalysis_Expert",
+      "raw_tokens": 2653,
+      "compressed_tokens": 1226
+    },
+    {
+      "id": "ww_algo_38",
+      "source": "WhoWhen-algo",
+      "steps": 6,
+      "gt_step": 3,
+      "gt_agent": "Polish_TV_Series_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.37,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1204,
+      "compressed_tokens": 442
+    },
+    {
+      "id": "ww_algo_47",
+      "source": "WhoWhen-algo",
+      "steps": 6,
+      "gt_step": 2,
+      "gt_agent": "Mesopotamian_Number_Systems_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.72,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1432,
+      "compressed_tokens": 458
+    },
+    {
+      "id": "ww_algo_112",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 5,
+      "gt_agent": "HistoricalWeatherData_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.29,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 1,
+      "l1_top3": [
+        1,
+        2,
+        3
+      ],
+      "l1_agent": "HistoricalWeatherData_Expert",
+      "raw_tokens": 3262,
+      "compressed_tokens": 1433
+    },
+    {
+      "id": "ww_algo_94",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 9,
+      "gt_agent": "AnimalBehavior_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.3,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 2932,
+      "compressed_tokens": 592
+    },
+    {
+      "id": "ww_algo_108",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 9,
+      "gt_agent": "Corporate_Governance_Expert",
+      "gt_fm": [],
+      "l1_ms": 10.08,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 6,
+      "l1_top3": [
+        6,
+        5,
+        7
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 17016,
+      "compressed_tokens": 978
+    },
+    {
+      "id": "ww_algo_49",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 3,
+      "gt_agent": "Validation_Expert",
+      "gt_fm": [],
+      "l1_ms": 2.55,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 4,
+      "l1_top3": [
+        4,
+        5,
+        3
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 4050,
+      "compressed_tokens": 1178
+    },
+    {
+      "id": "ww_algo_19",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 1,
+      "gt_agent": "Debugging_Problem_Solving_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.52,
+      "l1_codes": [
+        "REPEATED_CALL_LOOP",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-1.3",
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        1,
+        2
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 1491,
+      "compressed_tokens": 1043
+    },
+    {
+      "id": "ww_algo_58",
+      "source": "WhoWhen-algo",
+      "steps": 6,
+      "gt_step": 2,
+      "gt_agent": "Verification_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.42,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1443,
+      "compressed_tokens": 455
+    },
+    {
+      "id": "ww_algo_57",
+      "source": "WhoWhen-algo",
+      "steps": 5,
+      "gt_step": 1,
+      "gt_agent": "TextExtraction_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.76,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 2516,
+      "compressed_tokens": 394
+    },
+    {
+      "id": "ww_algo_27",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 2,
+      "gt_agent": "DataVerification_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.01,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        2,
+        4
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 2997,
+      "compressed_tokens": 1020
+    },
+    {
+      "id": "ww_algo_51",
+      "source": "WhoWhen-algo",
+      "steps": 6,
+      "gt_step": 1,
+      "gt_agent": "PythonDebugging_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.39,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 1,
+      "l1_top3": [
+        1,
+        2
+      ],
+      "l1_agent": "PythonDebugging_Expert",
+      "raw_tokens": 1746,
+      "compressed_tokens": 610
+    },
+    {
+      "id": "ww_algo_120",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 9,
+      "gt_agent": "Vegan_Food_Expert",
+      "gt_fm": [],
+      "l1_ms": 3.07,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 3,
+      "l1_top3": [
+        3,
+        7,
+        2
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 5005,
+      "compressed_tokens": 1163
+    },
+    {
+      "id": "ww_algo_67",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 5,
+      "gt_agent": "Verification_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.07,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 4,
+      "l1_top3": [
+        4,
+        3,
+        5
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 2864,
+      "compressed_tokens": 991
+    },
+    {
+      "id": "ww_algo_106",
+      "source": "WhoWhen-algo",
+      "steps": 6,
+      "gt_step": 1,
+      "gt_agent": "DataAnalysis_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.41,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1515,
+      "compressed_tokens": 428
+    },
+    {
+      "id": "ww_algo_87",
+      "source": "WhoWhen-algo",
+      "steps": 9,
+      "gt_step": 2,
+      "gt_agent": "Music_Critic_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.84,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 6,
+      "l1_top3": [
+        6,
+        5,
+        7
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 2471,
+      "compressed_tokens": 905
+    },
+    {
+      "id": "ww_algo_61",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 6,
+      "gt_agent": "PythonProgramming_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.51,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 7,
+      "l1_top3": [
+        7,
+        8,
+        9
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 2324,
+      "compressed_tokens": 1175
+    },
+    {
+      "id": "ww_algo_125",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 6,
+      "gt_agent": "MartialArts_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.09,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 2244,
+      "compressed_tokens": 558
+    },
+    {
+      "id": "ww_algo_8",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 5,
+      "gt_agent": "AlgorithmDesign_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.54,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 1,
+      "l1_top3": [
+        1,
+        2
+      ],
+      "l1_agent": "Excel_Expert",
+      "raw_tokens": 4413,
+      "compressed_tokens": 955
+    },
+    {
+      "id": "ww_algo_81",
+      "source": "WhoWhen-algo",
+      "steps": 9,
+      "gt_step": 6,
+      "gt_agent": "DataVerification_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.51,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1598,
+      "compressed_tokens": 549
+    },
+    {
+      "id": "ww_algo_70",
+      "source": "WhoWhen-algo",
+      "steps": 6,
+      "gt_step": 1,
+      "gt_agent": "PythonDebugging_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.32,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 1,
+      "l1_top3": [
+        1,
+        2,
+        3
+      ],
+      "l1_agent": "PythonDebugging_Expert",
+      "raw_tokens": 1694,
+      "compressed_tokens": 811
+    },
+    {
+      "id": "ww_algo_93",
+      "source": "WhoWhen-algo",
+      "steps": 6,
+      "gt_step": 5,
+      "gt_agent": "FilmCritic_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.35,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 1244,
+      "compressed_tokens": 461
+    },
+    {
+      "id": "ww_algo_82",
+      "source": "WhoWhen-algo",
+      "steps": 7,
+      "gt_step": 5,
+      "gt_agent": "Marathon_Expert",
+      "gt_fm": [],
+      "l1_ms": 0.98,
+      "l1_codes": [],
+      "l1_fm": [],
+      "l1_top1": null,
+      "l1_top3": [],
+      "l1_agent": null,
+      "raw_tokens": 2198,
+      "compressed_tokens": 498
+    },
+    {
+      "id": "ww_algo_17",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 5,
+      "gt_agent": "Statistics_Expert",
+      "gt_fm": [],
+      "l1_ms": 1.48,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 7,
+      "l1_top3": [
+        7,
+        8,
+        9
+      ],
+      "l1_agent": "Statistics_Expert",
+      "raw_tokens": 2867,
+      "compressed_tokens": 917
+    },
+    {
+      "id": "ww_algo_85",
+      "source": "WhoWhen-algo",
+      "steps": 9,
+      "gt_step": 7,
+      "gt_agent": "BenAndJerrysFlavors_Expert",
+      "gt_fm": [],
+      "l1_ms": 2.87,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 6,
+      "l1_top3": [
+        6,
+        5,
+        7
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 5960,
+      "compressed_tokens": 964
+    },
+    {
+      "id": "ww_algo_59",
+      "source": "WhoWhen-algo",
+      "steps": 10,
+      "gt_step": 2,
+      "gt_agent": "DataExtraction_Expert",
+      "gt_fm": [],
+      "l1_ms": 2.21,
+      "l1_codes": [
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "l1_fm": [
+        "FM-3.2"
+      ],
+      "l1_top1": 2,
+      "l1_top3": [
+        2,
+        4,
+        6
+      ],
+      "l1_agent": "Computer_terminal",
+      "raw_tokens": 4583,
+      "compressed_tokens": 1843
+    }
+  ]
+}

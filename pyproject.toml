@@ -1,0 +1,41 @@
+[project]
+name = "agentvcr"
+version = "0.1.0"
+description = "Local-first Agent DevTools + VCR: dual-protocol (LLM HTTP/SSE + MCP) record/replay proxy, time-travel fork, failure diagnosis and regression eval."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "orjson>=3.10",
+    "xxhash>=3.4",
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+demo = ["openai>=1.40", "anthropic>=0.34"]
+
+[project.scripts]
+agentvcr = "agentvcr.cli:main"
+
+[project.entry-points.pytest11]
+agentvcr = "agentvcr.eval.pytest_plugin"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "psutil>=6", "openai>=1.40", "anthropic>=0.34"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentvcr"]
+artifacts = ["src/agentvcr/server/static/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

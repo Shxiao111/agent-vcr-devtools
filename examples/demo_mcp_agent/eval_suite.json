@@ -1,0 +1,18 @@
+{
+  "agent": ["{python}", "{here}/agent.py"],
+  "cwd": "{here}",
+  "k": 3,
+  "env": {
+    "DEMO_STATE_DIR": "{state}",
+    "MCP_SERVER_CMD": ["{python}", "-m", "agentvcr.proxy.mcp_stdio_proxy", "--name", "demo", "--", "{python}", "{here}/mcp_server.py"],
+    "OPENAI_API_KEY": "sk-demo-NOT-A-REAL-KEY-0123456789abcdef",
+    "ANTHROPIC_API_KEY": "sk-ant-demo-NOT-A-REAL-KEY-0123456789"
+  },
+  "tasks": [
+    {"name": "daily-summary-openai", "env": {"AGENT_PROVIDER": "openai"},
+     "assert": [{"output_contains": "open items recorded"}, {"tool_ok": "db_insert"}, {"no_tool_errors": true},
+                {"file_contains": ["{state}/db.jsonl", "open_items"]}, {"no_l1_errors": true}, {"max_llm_steps": 10}]},
+    {"name": "daily-summary-anthropic", "env": {"AGENT_PROVIDER": "anthropic"},
+     "assert": [{"output_contains": "open items recorded"}, {"tool_ok": "db_insert"}, {"no_l1_errors": true}]}
+  ]
+}

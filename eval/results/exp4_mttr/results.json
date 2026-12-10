@@ -1,0 +1,416 @@
+{
+  "tasks": [
+    {
+      "task": "openai/stream=1/default",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 55413,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 63.35
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 42429,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 51.57
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "openai/stream=0/default",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 46461,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 51.95
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 40785,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 49.01
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "anthropic/stream=1/default",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 43821,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 90.15
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 39510,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 56.9
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "anthropic/stream=0/default",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 43821,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 80.64
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 39510,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 54.59
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "openai/stream=1/Answer in UPPERCASE.",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 56040,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 62.52
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 42840,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 51.57
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "openai/stream=0/Answer in UPPERCASE.",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 47088,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 51.93
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 41196,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 48.99
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "anthropic/stream=1/Answer in UPPERCASE.",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 43821,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 90.34
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 39510,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 56.78
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "anthropic/stream=0/Answer in UPPERCASE.",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 43821,
+        "llm_calls": 117,
+        "tool_exec": 102,
+        "writes_exec": 42,
+        "wall_s": 80.86
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 39510,
+        "llm_calls": 78,
+        "tool_exec": 18,
+        "writes_exec": 6,
+        "wall_s": 54.87
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "openai/stream=1/Do not send email: no email.",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 54045,
+        "llm_calls": 114,
+        "tool_exec": 99,
+        "writes_exec": 39,
+        "wall_s": 62.82
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 38769,
+        "llm_calls": 72,
+        "tool_exec": 15,
+        "writes_exec": 3,
+        "wall_s": 48.69
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    },
+    {
+      "task": "openai/stream=0/Do not send email: no email.",
+      "steps": 17,
+      "root_step": 11,
+      "root_codes": [
+        "REPEATED_CALL_LOOP",
+        "SCHEMA_VIOLATION",
+        "UNHANDLED_TOOL_ERROR"
+      ],
+      "control": {
+        "tokens": 45378,
+        "llm_calls": 114,
+        "tool_exec": 99,
+        "writes_exec": 39,
+        "wall_s": 51.9
+      },
+      "control_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "treatment": {
+        "tokens": 37410,
+        "llm_calls": 72,
+        "tool_exec": 15,
+        "writes_exec": 3,
+        "wall_s": 46.74
+      },
+      "treatment_pass_per_iter": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "confirm_pass^k": true
+    }
+  ],
+  "k": 3,
+  "iterations": 5,
+  "totals": {
+    "control": {
+      "tokens": 479709,
+      "llm_calls": 1164,
+      "tool_exec": 1014,
+      "writes_exec": 414,
+      "wall_s": 686.46
+    },
+    "treatment": {
+      "tokens": 401469,
+      "llm_calls": 768,
+      "tool_exec": 174,
+      "writes_exec": 54,
+      "wall_s": 519.71
+    }
+  },
+  "mock": {
+    "ttft_ms": 100,
+    "tps": 100
+  }
+}
