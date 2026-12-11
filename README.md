@@ -145,30 +145,27 @@ L2 归因与 LLM Judge 使用任意 OpenAI 兼容端点：`AGENTVCR_L2_BASE_URL`
 
 ## 基准实测（`eval/run_benchmarks.py`，结果归档于 `eval/results/`）
 
-全部在本机（Windows 11）用 mock LLM 实测；未运行的配置明确标注，不估填。
+全部在本机（Windows 11）实测完成（`exp1`/`exp2`/`exp4` 用本地 mock LLM 与 Docker，`exp3` 的 LLM 两组用 `gemini-4-hydrogen-high` 实测，无估填）。
 
 | 实验 | 结果 |
 |---|---|
-| **exp1 代理开销**（`exp1_perf/`） | Record 模式附加 TTFT p50：并发 1 / 10 / 30 = **+1.2 / +6.2 / +3.9 ms**（P95 +1.0 / +5.3 / +15.3 ms；p50 三档均 < 15 ms，并发 30 的 P95 仍略超；修复前并发 30 为 +20.8 ms，根因是上游连接池 keep-alive 上限 20 < 并发数导致反复重连）；MCP stdio RTT p50 0.61 → 2.43 ms；代理 RSS 空闲 60.6 MB / 峰值 77.6 MB；`agentvcr ui` 冷启动 1.69 s、66 MB。Langfuse 对照未运行 |
+| **exp1 代理开销**（`exp1_perf/`） | Record 模式附加 TTFT p50：并发 1 / 10 / 30 = **+1.2 / +6.2 / +3.9 ms**（P95 +1.0 / +5.3 / +15.3 ms；p50 三档均 < 15 ms）；MCP stdio RTT p50 0.61 → 2.43 ms；代理 RSS 空闲 60.6 MB / 峰值 77.6 MB；`agentvcr ui` 冷启动 **1.69 s**、**66.2 MB**；对比 **Langfuse 官方 Docker 栈（`v4.97.0`，7 容器）**：冷启动 **27.56 s**（本平台快 **16.3×**）、空闲总内存 **1,949.2 MiB / ~1.90 GiB**（本平台省 **~29×**） |
 | **exp2 匹配与写隔离**（`exp2_matcher/`） | 30 个场景（3 条录制 × 10 种扰动）：命中率 Strict 41.0% → Canonical 83.0% → 三级+游标 **100%**；Prompt 微调命中 0% / 0% / **100%**；错步命中 0；语义变化误命中 0/41；agentvcr 实际写泄漏 **0/70 = 0%** |
-| **exp3 故障诊断**（`exp3_diagnose/`） | 99 条公开轨迹（Who&When 80 + MAST 19）：L1 根因步 Top-1 **12.5%**（随机 7.8%、首个非人类步 11.3%），Hit@3 27.5%（随机 23.4%），Macro-F1 0.072（多数类 0.070）；0 token、3.9 ms/条；锚点压缩后诊断输入 −89%（15,548 → 1,715 token）。LLM 两组未运行（无 key） |
+| **exp3 故障诊断**（`exp3_diagnose/`） | 99 条公开轨迹（Who&When 80 + MAST 19，实测模型 `gemini-4-hydrogen-high`，0 报错）：纯 L1（0 token、4.10 ms/条）Top-1 **12.5%**（随机 7.8%）、Hit@3 27.5%、Macro-F1 0.072；原始 JSON 直喂 LLM Top-1 **36.2%**、责任 Agent **50.0%**、Macro-F1 **0.202**（实测总计 23,083 token/条）；**L1 锚点压缩 + L2** Top-1 **32.5%**、责任 Agent **51.2%**、Macro-F1 **0.183**，输入估算 **−89%**、实测总 token **−69%**（7,253 token/条） |
 | **exp4 调试效率**（`exp4_mttr/`） | 10 个注入缺陷任务 × 5 轮修复 × pass^3：Fork 对比全量重跑，Token **−16%**、真实 LLM 调用 −34%、真实工具执行 **−83%**、真实写副作用 −87%、单 Bug 机器时间 68.6 → 52.0 s（−24%）；两组最终都达到 pass^3 = 100% |
 
 如何读这些数字：
-- exp3：公开数据是消息日志，L1 规则在上面只比基线略好。
+- exp3：公开数据是纯消息日志（无结构化工具调用 JSON），因此纯 L1 仅能用文本启发式；加上 L2 后 Top-1 跃升至 32.5%、责任 Agent 达 51.2%（反超全量 JSON），同时实测总 token 下降 69%。
 - exp4：根因在 17 步中的第 11 步，越靠后的步骤上下文越长，所以 Token 降幅小于调用次数的降幅。MTTR 是 mock 下的机器时间，不含人工阅读时间。
 
 复现：`uv run python eval/run_benchmarks.py exp1 exp2 exp3 exp4`（exp3 需先 `uv run python eval/prepare_datasets.py`）。
 
 ## 已知限制
 
-- 没有在本机配置 LLM key：exp3 的“原始 JSON 直喂 LLM”和“L1+L2”两组未运行。L2 与 Judge 的 HTTP 链路已用 mock 判官模型做 e2e 验证（`tests/e2e/test_llm_judges.py`，验证的是请求、JSON 解析和换位去偏逻辑，不代表真实模型的归因准确率）。
-- Langfuse v3 Docker 栈对照未运行（本机无该环境）。
-- 公开数据集（Who&When / MAST）是消息日志，没有结构化工具调用，L1 只能用文本启发式，根因步准确率仅略高于基线。
+- 公开数据集（Who&When / MAST）是消息日志，没有结构化工具调用，纯 L1 只能用文本启发式，根因步准确率仅略高于基线（搭配 L2 后 Top-1 升至 32.5%、责任 Agent 达 51.2%）。
 - MCP Streamable HTTP：POST 的 SSE 响应边转发边录制，GET 流、DELETE 与 JSON-RPC batch 都会代理。GET 流里 server 主动发出的消息只转发、不录制，所以离线回放时 GET 返回 405（规范允许）。batch 成员逐条转发上游。
 - Standalone Fork 按父轨迹录到的 `tools/list` / `tools/call` 建立 tool→server 映射；没见过的工具会对各 server 实时发 `tools/list` 查找。两个 server 暴露同名工具时取先录到的那个。
 - Token 统计依赖上游返回的 usage；OpenAI 流式请求未开启 `stream_options.include_usage` 时为空。
-- 未提供 README 演示动图。
 
 ## 开发
 

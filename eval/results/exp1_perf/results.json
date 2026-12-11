@@ -54,5 +54,19 @@
     1.694
   ],
   "ui_cold_start_p50_s": 1.686,
-  "ui_rss_mb": 66.2
+  "ui_rss_mb": 66.2,
+  "langfuse_docker_control": {
+    "version": "4.97.0 (official docker-compose.yml, 7 containers: web/worker/ai-gateway/clickhouse/postgres/redis/minio; images pre-pulled, fresh volumes)",
+    "cold_start_to_health_s": 27.56,
+    "idle_mem_total_mib": 1949.2,
+    "containers_mib": {
+      "langfuse-web": 1101.8,
+      "langfuse-worker": 451.9,
+      "clickhouse": 257.9,
+      "postgres": 72.2,
+      "minio": 57.8,
+      "redis": 5.4,
+      "langfuse-ai-gateway": 2.2
+    }
+  }
 }

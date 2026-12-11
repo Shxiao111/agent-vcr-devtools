@@ -32,22 +32,44 @@
     "L1 rules (0 tokens)": [
       0.125,
       0.275
+    ],
+    "raw_llm": [
+      0.362,
+      0.362
+    ],
+    "l2": [
+      0.325,
+      0.325
     ]
   },
   "agent_accuracy": {
-    "L1 rules": 0.237
+    "L1 rules": 0.237,
+    "raw_llm": 0.5,
+    "l2": 0.512
   },
   "macro_f1": {
     "L1 rules": 0.072,
-    "majority label (FM-3.2) for all": 0.07
+    "majority label (FM-3.2) for all": 0.07,
+    "raw_llm": 0.202,
+    "l2": 0.183
   },
   "mean_prompt_tokens": {
     "raw_json": 15548,
     "l1_anchored_compressed": 1715
   },
+  "mean_actual_tokens": {
+    "raw_llm": 23083,
+    "l2": 7253
+  },
+  "llm_errors": {
+    "raw_llm": 0,
+    "l2": 0
+  },
   "token_reduction": 0.89,
-  "l1_ms_p50": 3.93,
-  "llm_runs": false,
+  "actual_token_reduction": 0.686,
+  "l1_ms_p50": 4.1,
+  "llm_runs": true,
+  "llm_model": "gemini-4-hydrogen-high",
   "rows": [
     {
       "id": "mast_000",
@@ -59,7 +81,7 @@
         "FM-1.5",
         "FM-2.5"
       ],
-      "l1_ms": 7.36,
+      "l1_ms": 7.28,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -74,7 +96,27 @@
       ],
       "l1_agent": "Execution failed. Traceback:",
       "raw_tokens": 8577,
-      "compressed_tokens": 2163
+      "compressed_tokens": 2163,
+      "l2": {
+        "step": 13,
+        "agent": "Spotify Agent",
+        "fm": [
+          "FM-1.2",
+          "FM-3.2"
+        ],
+        "tokens": 5754,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 13,
+        "agent": "Spotify Agent",
+        "fm": [
+          "FM-1.2",
+          "FM-3.2"
+        ],
+        "tokens": 13805,
+        "error": null
+      }
     },
     {
       "id": "mast_001",
@@ -86,7 +128,7 @@
         "FM-1.5",
         "FM-2.5"
       ],
-      "l1_ms": 905.93,
+      "l1_ms": 917.37,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -103,7 +145,27 @@
       ],
       "l1_agent": "log",
       "raw_tokens": 73707,
-      "compressed_tokens": 4893
+      "compressed_tokens": 4893,
+      "raw_llm": {
+        "step": 5,
+        "agent": "Inner-Navigator-Assistant",
+        "fm": [
+          "FM-1.2",
+          "FM-2.6"
+        ],
+        "tokens": 76314,
+        "error": null
+      },
+      "l2": {
+        "step": 20,
+        "agent": "Codebase Navigator",
+        "fm": [
+          "FM-1.2",
+          "FM-2.6"
+        ],
+        "tokens": 19520,
+        "error": null
+      }
     },
     {
       "id": "mast_002",
@@ -115,7 +177,7 @@
         "FM-1.5",
         "FM-2.5"
       ],
-      "l1_ms": 1.75,
+      "l1_ms": 1.9,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -130,7 +192,27 @@
       ],
       "l1_agent": "log",
       "raw_tokens": 2566,
-      "compressed_tokens": 810
+      "compressed_tokens": 810,
+      "l2": {
+        "step": 3,
+        "agent": "mathproxyagent",
+        "fm": [
+          "FM-1.5",
+          "FM-2.5"
+        ],
+        "tokens": 5328,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 3,
+        "agent": "mathproxyagent",
+        "fm": [
+          "FM-1.5",
+          "FM-2.5"
+        ],
+        "tokens": 3753,
+        "error": null
+      }
     },
     {
       "id": "mast_003",
@@ -148,7 +230,7 @@
         "FM-2.6",
         "FM-3.2"
       ],
-      "l1_ms": 309.69,
+      "l1_ms": 313.54,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -165,7 +247,25 @@
       ],
       "l1_agent": "Codes:",
       "raw_tokens": 83100,
-      "compressed_tokens": 4243
+      "compressed_tokens": 4243,
+      "raw_llm": {
+        "step": 23,
+        "agent": "Programmer",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 98387,
+        "error": null
+      },
+      "l2": {
+        "step": 24,
+        "agent": "Programmer",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 15083,
+        "error": null
+      }
     },
     {
       "id": "mast_004",
@@ -183,14 +283,30 @@
         "FM-2.6",
         "FM-3.2"
       ],
-      "l1_ms": 0.34,
+      "l1_ms": 0.35,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1002,
-      "compressed_tokens": 290
+      "compressed_tokens": 290,
+      "l2": {
+        "step": null,
+        "agent": "",
+        "fm": [],
+        "tokens": 1628,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 1,
+        "agent": "Bob(SimpleTester)",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 4799,
+        "error": null
+      }
     },
     {
       "id": "mast_005",
@@ -201,7 +317,7 @@
       "gt_fm": [
         "FM-3.2"
       ],
-      "l1_ms": 17.23,
+      "l1_ms": 16.09,
       "l1_codes": [
         "REPEATED_CALL_LOOP"
       ],
@@ -216,7 +332,25 @@
       ],
       "l1_agent": "Response from Supervisor Agent",
       "raw_tokens": 11037,
-      "compressed_tokens": 2421
+      "compressed_tokens": 2421,
+      "raw_llm": {
+        "step": 0,
+        "agent": "none",
+        "fm": [],
+        "tokens": 13730,
+        "error": null
+      },
+      "l2": {
+        "step": 45,
+        "agent": "Supervisor Agent",
+        "fm": [
+          "FM-1.1",
+          "FM-1.5",
+          "FM-3.1"
+        ],
+        "tokens": 8788,
+        "error": null
+      }
     },
     {
       "id": "mast_006",
@@ -227,7 +361,7 @@
       "gt_fm": [
         "FM-3.2"
       ],
-      "l1_ms": 30.52,
+      "l1_ms": 29.44,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -242,7 +376,27 @@
       ],
       "l1_agent": "log",
       "raw_tokens": 13318,
-      "compressed_tokens": 1868
+      "compressed_tokens": 1868,
+      "l2": {
+        "step": 25,
+        "agent": "Inner-Executor-Assistant",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 4683,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 25,
+        "agent": "Inner-Executor-Assistant",
+        "fm": [
+          "FM-1.1",
+          "FM-3.3"
+        ],
+        "tokens": 19195,
+        "error": null
+      }
     },
     {
       "id": "mast_007",
@@ -253,7 +407,7 @@
       "gt_fm": [
         "FM-3.2"
       ],
-      "l1_ms": 1.25,
+      "l1_ms": 1.32,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -268,7 +422,26 @@
       ],
       "l1_agent": "log",
       "raw_tokens": 2128,
-      "compressed_tokens": 771
+      "compressed_tokens": 771,
+      "l2": {
+        "step": 3,
+        "agent": "assistant",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 2999,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 3,
+        "agent": "assistant",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 3991,
+        "error": null
+      }
     },
     {
       "id": "mast_008",
@@ -279,7 +452,7 @@
       "gt_fm": [
         "FM-2.6"
       ],
-      "l1_ms": 312.67,
+      "l1_ms": 310.96,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -296,7 +469,26 @@
       ],
       "l1_agent": "Codes:",
       "raw_tokens": 83100,
-      "compressed_tokens": 4243
+      "compressed_tokens": 4243,
+      "raw_llm": {
+        "step": 23,
+        "agent": "Programmer",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 96191,
+        "error": null
+      },
+      "l2": {
+        "step": 116,
+        "agent": "AI User (Software Test Engineer)",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 29607,
+        "error": null
+      }
     },
     {
       "id": "mast_009",
@@ -307,14 +499,31 @@
       "gt_fm": [
         "FM-2.6"
       ],
-      "l1_ms": 0.55,
+      "l1_ms": 0.58,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1386,
-      "compressed_tokens": 290
+      "compressed_tokens": 290,
+      "l2": {
+        "step": null,
+        "agent": "",
+        "fm": [],
+        "tokens": 1353,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 1,
+        "agent": "Charlie(SimpleReviewer)",
+        "fm": [
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 3931,
+        "error": null
+      }
     },
     {
       "id": "mast_010",
@@ -328,7 +537,7 @@
         "FM-2.3",
         "FM-3.2"
       ],
-      "l1_ms": 4937.71,
+      "l1_ms": 4912.07,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -345,7 +554,26 @@
       ],
       "l1_agent": "log",
       "raw_tokens": 181552,
-      "compressed_tokens": 5391
+      "compressed_tokens": 5391,
+      "raw_llm": {
+        "step": 16,
+        "agent": "Inner-Editor-Assistant",
+        "fm": [
+          "FM-1.2",
+          "FM-3.2"
+        ],
+        "tokens": 208295,
+        "error": null
+      },
+      "l2": {
+        "step": 374,
+        "agent": "Inner-Editor-Assistant",
+        "fm": [
+          "FM-1.3"
+        ],
+        "tokens": 32503,
+        "error": null
+      }
     },
     {
       "id": "mast_011",
@@ -359,7 +587,7 @@
         "FM-2.3",
         "FM-3.2"
       ],
-      "l1_ms": 13.01,
+      "l1_ms": 12.51,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -374,7 +602,27 @@
       ],
       "l1_agent": "Response from send_message API",
       "raw_tokens": 11145,
-      "compressed_tokens": 2698
+      "compressed_tokens": 2698,
+      "l2": {
+        "step": 29,
+        "agent": "SimpleNote Agent",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 10240,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 28,
+        "agent": "SimpleNote Agent",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 15478,
+        "error": null
+      }
     },
     {
       "id": "mast_012",
@@ -388,7 +636,7 @@
         "FM-2.3",
         "FM-3.2"
       ],
-      "l1_ms": 2.82,
+      "l1_ms": 3.26,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -403,7 +651,26 @@
       ],
       "l1_agent": "log",
       "raw_tokens": 3489,
-      "compressed_tokens": 1142
+      "compressed_tokens": 1142,
+      "raw_llm": {
+        "step": 4,
+        "agent": "assistant",
+        "fm": [
+          "FM-2.2"
+        ],
+        "tokens": 6810,
+        "error": null
+      },
+      "l2": {
+        "step": 5,
+        "agent": "assistant",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 12813,
+        "error": null
+      }
     },
     {
       "id": "mast_013",
@@ -415,7 +682,7 @@
         "FM-2.2",
         "FM-3.2"
       ],
-      "l1_ms": 377.22,
+      "l1_ms": 372.16,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -432,7 +699,25 @@
       ],
       "l1_agent": "Codes:",
       "raw_tokens": 85519,
-      "compressed_tokens": 5076
+      "compressed_tokens": 5076,
+      "raw_llm": {
+        "step": 25,
+        "agent": "Programmer",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 93328,
+        "error": null
+      },
+      "l2": {
+        "step": 122,
+        "agent": "AI User (Software Test Engineer)",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 16390,
+        "error": null
+      }
     },
     {
       "id": "mast_014",
@@ -444,14 +729,31 @@
         "FM-2.2",
         "FM-3.2"
       ],
-      "l1_ms": 0.32,
+      "l1_ms": 0.34,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 944,
-      "compressed_tokens": 290
+      "compressed_tokens": 290,
+      "l2": {
+        "step": null,
+        "agent": "",
+        "fm": [],
+        "tokens": 1314,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 1,
+        "agent": "Alice(SimpleCoder)",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 5012,
+        "error": null
+      }
     },
     {
       "id": "mast_015",
@@ -464,7 +766,7 @@
         "FM-3.2",
         "FM-3.3"
       ],
-      "l1_ms": 522.43,
+      "l1_ms": 526.4,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -481,7 +783,27 @@
       ],
       "l1_agent": "Parameters:",
       "raw_tokens": 84779,
-      "compressed_tokens": 5827
+      "compressed_tokens": 5827,
+      "l2": {
+        "step": 2,
+        "agent": "Chief Product Officer",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 15912,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 9,
+        "agent": "Chief Product Officer",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 96053,
+        "error": null
+      }
     },
     {
       "id": "mast_016",
@@ -494,14 +816,35 @@
         "FM-3.2",
         "FM-3.3"
       ],
-      "l1_ms": 0.93,
+      "l1_ms": 0.96,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 2157,
-      "compressed_tokens": 477
+      "compressed_tokens": 477,
+      "raw_llm": {
+        "step": 4,
+        "agent": "SimpleCoder",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 4502,
+        "error": null
+      },
+      "l2": {
+        "step": 5,
+        "agent": "SimpleTester",
+        "fm": [
+          "FM-1.3",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 16515,
+        "error": null
+      }
     },
     {
       "id": "mast_017",
@@ -514,14 +857,31 @@
         "FM-3.2",
         "FM-3.3"
       ],
-      "l1_ms": 16.9,
+      "l1_ms": 18.9,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 16170,
-      "compressed_tokens": 1235
+      "compressed_tokens": 1235,
+      "raw_llm": {
+        "step": 32,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 24741,
+        "error": null
+      },
+      "l2": {
+        "step": 18,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 7667,
+        "error": null
+      }
     },
     {
       "id": "mast_018",
@@ -530,7 +890,7 @@
       "gt_step": null,
       "gt_agent": null,
       "gt_fm": [],
-      "l1_ms": 33.04,
+      "l1_ms": 30.91,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED"
       ],
@@ -545,7 +905,25 @@
       ],
       "l1_agent": "Metadata:",
       "raw_tokens": 12936,
-      "compressed_tokens": 1635
+      "compressed_tokens": 1635,
+      "raw_llm": {
+        "step": 26,
+        "agent": "app.flow.planning",
+        "fm": [
+          "FM-1.1",
+          "FM-2.4",
+          "FM-2.5"
+        ],
+        "tokens": 40181,
+        "error": null
+      },
+      "l2": {
+        "step": 16,
+        "agent": "Manus",
+        "fm": [],
+        "tokens": 26879,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_46",
@@ -554,7 +932,7 @@
       "gt_step": 33,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 144.41,
+      "l1_ms": 146.02,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED",
         "UNHANDLED_TOOL_ERROR"
@@ -571,7 +949,26 @@
       ],
       "l1_agent": "Orchestrator (thought)",
       "raw_tokens": 44858,
-      "compressed_tokens": 4530
+      "compressed_tokens": 4530,
+      "l2": {
+        "step": 58,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-2.3",
+          "FM-2.5"
+        ],
+        "tokens": 8774,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 65,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-2.3"
+        ],
+        "tokens": 55197,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_16",
@@ -580,7 +977,7 @@
       "gt_step": 16,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 6.96,
+      "l1_ms": 6.84,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -595,7 +992,21 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 8978,
-      "compressed_tokens": 1034
+      "compressed_tokens": 1034,
+      "l2": {
+        "step": 21,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 5465,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 21,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 16776,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_10",
@@ -604,7 +1015,7 @@
       "gt_step": 10,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 20.44,
+      "l1_ms": 19.62,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -619,7 +1030,27 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 16143,
-      "compressed_tokens": 1902
+      "compressed_tokens": 1902,
+      "l2": {
+        "step": 44,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-2.5",
+          "FM-3.2"
+        ],
+        "tokens": 10173,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 10,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 34348,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_52",
@@ -628,7 +1059,7 @@
       "gt_step": 5,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 5.44,
+      "l1_ms": 5.37,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -643,7 +1074,27 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 7322,
-      "compressed_tokens": 1005
+      "compressed_tokens": 1005,
+      "l2": {
+        "step": 7,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 9947,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 6,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 13822,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_25",
@@ -652,14 +1103,37 @@
       "gt_step": 19,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 5.33,
+      "l1_ms": 5.29,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 7742,
-      "compressed_tokens": 856
+      "compressed_tokens": 856,
+      "l2": {
+        "step": 18,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 2488,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 18,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.5",
+          "FM-2.6",
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 13389,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_23",
@@ -668,7 +1142,7 @@
       "gt_step": 9,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 45.74,
+      "l1_ms": 46.96,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -685,7 +1159,24 @@
       ],
       "l1_agent": "Orchestrator (-> WebSurfer)",
       "raw_tokens": 22838,
-      "compressed_tokens": 3386
+      "compressed_tokens": 3386,
+      "l2": {
+        "step": 7,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-2.3",
+          "FM-3.2"
+        ],
+        "tokens": 5960,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 74,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 30718,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_22",
@@ -694,7 +1185,7 @@
       "gt_step": 5,
       "gt_agent": "FileSurfer",
       "gt_fm": [],
-      "l1_ms": 5.66,
+      "l1_ms": 6.08,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -709,7 +1200,26 @@
       ],
       "l1_agent": "FileSurfer",
       "raw_tokens": 7928,
-      "compressed_tokens": 1429
+      "compressed_tokens": 1429,
+      "l2": {
+        "step": 18,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 3653,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 21,
+        "agent": "Orchestrator (thought)",
+        "fm": [
+          "FM-1.3",
+          "FM-2.5"
+        ],
+        "tokens": 22911,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_17",
@@ -718,7 +1228,7 @@
       "gt_step": 9,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 14.9,
+      "l1_ms": 15.07,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -735,7 +1245,21 @@
       ],
       "l1_agent": "Orchestrator (-> WebSurfer)",
       "raw_tokens": 13773,
-      "compressed_tokens": 1744
+      "compressed_tokens": 1744,
+      "l2": {
+        "step": 37,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 4386,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 37,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 23239,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_6",
@@ -744,7 +1268,7 @@
       "gt_step": 6,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 1.28,
+      "l1_ms": 1.56,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -759,7 +1283,30 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 2915,
-      "compressed_tokens": 821
+      "compressed_tokens": 821,
+      "l2": {
+        "step": 6,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 2473,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 6,
+        "agent": "Orchestrator (thought)",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 4874,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_15",
@@ -768,7 +1315,7 @@
       "gt_step": 9,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 147.73,
+      "l1_ms": 144.47,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED"
       ],
@@ -783,7 +1330,26 @@
       ],
       "l1_agent": "Orchestrator (termination condition)",
       "raw_tokens": 42243,
-      "compressed_tokens": 4117
+      "compressed_tokens": 4117,
+      "l2": {
+        "step": 31,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-2.6"
+        ],
+        "tokens": 10026,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 30,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.2",
+          "FM-2.6"
+        ],
+        "tokens": 59542,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_49",
@@ -792,14 +1358,35 @@
       "gt_step": 13,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 6.8,
+      "l1_ms": 6.98,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 11537,
-      "compressed_tokens": 784
+      "compressed_tokens": 784,
+      "l2": {
+        "step": 13,
+        "agent": "Assistant",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 3772,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 13,
+        "agent": "Assistant",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 16773,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_40",
@@ -808,7 +1395,7 @@
       "gt_step": 17,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 5.04,
+      "l1_ms": 5.18,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -823,7 +1410,21 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 8385,
-      "compressed_tokens": 928
+      "compressed_tokens": 928,
+      "l2": {
+        "step": 17,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 2478,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 17,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 13857,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_14",
@@ -832,14 +1433,34 @@
       "gt_step": 15,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 13.06,
+      "l1_ms": 13.34,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 17126,
-      "compressed_tokens": 1226
+      "compressed_tokens": 1226,
+      "raw_llm": {
+        "step": 29,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 36991,
+        "error": null
+      },
+      "l2": {
+        "step": 29,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 6777,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_43",
@@ -848,14 +1469,34 @@
       "gt_step": 13,
       "gt_agent": "Assistant",
       "gt_fm": [],
-      "l1_ms": 2.69,
+      "l1_ms": 2.77,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 4867,
-      "compressed_tokens": 742
+      "compressed_tokens": 742,
+      "l2": {
+        "step": 11,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 5406,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 10,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 8512,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_34",
@@ -864,7 +1505,7 @@
       "gt_step": 5,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 1.52,
+      "l1_ms": 1.54,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -879,7 +1520,21 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 3848,
-      "compressed_tokens": 613
+      "compressed_tokens": 613,
+      "l2": {
+        "step": 5,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 1875,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 5,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 5827,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_11",
@@ -888,7 +1543,7 @@
       "gt_step": 25,
       "gt_agent": "Websurfer",
       "gt_fm": [],
-      "l1_ms": 122.91,
+      "l1_ms": 118.04,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED",
         "REPEATED_CALL_LOOP"
@@ -905,7 +1560,26 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 32606,
-      "compressed_tokens": 5474
+      "compressed_tokens": 5474,
+      "l2": {
+        "step": 15,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.3",
+          "FM-2.6"
+        ],
+        "tokens": 12262,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 2,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 45655,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_7",
@@ -914,7 +1588,7 @@
       "gt_step": 9,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 8.51,
+      "l1_ms": 9.59,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -929,7 +1603,24 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 10297,
-      "compressed_tokens": 1134
+      "compressed_tokens": 1134,
+      "l2": {
+        "step": 13,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 4443,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 25,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 28853,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_50",
@@ -938,7 +1629,7 @@
       "gt_step": 6,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 103.75,
+      "l1_ms": 102.66,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -953,7 +1644,26 @@
       ],
       "l1_agent": "Orchestrator (thought)",
       "raw_tokens": 37301,
-      "compressed_tokens": 3605
+      "compressed_tokens": 3605,
+      "raw_llm": {
+        "step": 61,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 57628,
+        "error": null
+      },
+      "l2": {
+        "step": 63,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 28068,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_21",
@@ -962,7 +1672,7 @@
       "gt_step": 5,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 7.32,
+      "l1_ms": 7.36,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -977,7 +1687,23 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 9299,
-      "compressed_tokens": 1176
+      "compressed_tokens": 1176,
+      "l2": {
+        "step": 25,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-2.5"
+        ],
+        "tokens": 3418,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 25,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 15291,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_56",
@@ -986,7 +1712,7 @@
       "gt_step": 5,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 166.16,
+      "l1_ms": 168.02,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED"
       ],
@@ -1001,7 +1727,26 @@
       ],
       "l1_agent": "Orchestrator (thought)",
       "raw_tokens": 48706,
-      "compressed_tokens": 6006
+      "compressed_tokens": 6006,
+      "l2": {
+        "step": 4,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 14713,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 6,
+        "agent": "Orchestrator (thought)",
+        "fm": [
+          "FM-1.1",
+          "FM-2.6"
+        ],
+        "tokens": 70512,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_39",
@@ -1010,7 +1755,7 @@
       "gt_step": 31,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 24.36,
+      "l1_ms": 24.37,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1025,7 +1770,24 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 16177,
-      "compressed_tokens": 3088
+      "compressed_tokens": 3088,
+      "l2": {
+        "step": 9,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 8518,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 34,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-2.5",
+          "FM-3.3"
+        ],
+        "tokens": 30646,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_47",
@@ -1034,7 +1796,7 @@
       "gt_step": 52,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 20.97,
+      "l1_ms": 22.77,
       "l1_codes": [
         "REPEATED_CALL_LOOP"
       ],
@@ -1049,7 +1811,27 @@
       ],
       "l1_agent": "FileSurfer",
       "raw_tokens": 13937,
-      "compressed_tokens": 2590
+      "compressed_tokens": 2590,
+      "raw_llm": {
+        "step": 6,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 18990,
+        "error": null
+      },
+      "l2": {
+        "step": 11,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 7014,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_41",
@@ -1058,7 +1840,7 @@
       "gt_step": 9,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 62.35,
+      "l1_ms": 62.56,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -1075,7 +1857,24 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 28122,
-      "compressed_tokens": 4971
+      "compressed_tokens": 4971,
+      "l2": {
+        "step": 31,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 9000,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 17,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 38459,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_20",
@@ -1084,7 +1883,7 @@
       "gt_step": 4,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 53.37,
+      "l1_ms": 53.61,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1099,7 +1898,27 @@
       ],
       "l1_agent": "FileSurfer",
       "raw_tokens": 34782,
-      "compressed_tokens": 2712
+      "compressed_tokens": 2712,
+      "l2": {
+        "step": 19,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.2",
+          "FM-2.6"
+        ],
+        "tokens": 6440,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 18,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.2",
+          "FM-2.6"
+        ],
+        "tokens": 48420,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_33",
@@ -1108,7 +1927,7 @@
       "gt_step": 9,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 1.74,
+      "l1_ms": 1.77,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1123,7 +1942,21 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 4453,
-      "compressed_tokens": 702
+      "compressed_tokens": 702,
+      "l2": {
+        "step": 9,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 1758,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 9,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 7663,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_44",
@@ -1132,7 +1965,7 @@
       "gt_step": 40,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 115.6,
+      "l1_ms": 112.59,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED",
         "REPEATED_CALL_LOOP",
@@ -1151,7 +1984,26 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 35209,
-      "compressed_tokens": 5377
+      "compressed_tokens": 5377,
+      "l2": {
+        "step": 36,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.3",
+          "FM-3.2"
+        ],
+        "tokens": 11313,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 33,
+        "agent": "Orchestrator (thought)",
+        "fm": [
+          "FM-3.3"
+        ],
+        "tokens": 50652,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_35",
@@ -1160,7 +2012,7 @@
       "gt_step": 13,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 19.92,
+      "l1_ms": 18.78,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1175,7 +2027,27 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 14206,
-      "compressed_tokens": 1690
+      "compressed_tokens": 1690,
+      "l2": {
+        "step": 15,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.3",
+          "FM-2.6"
+        ],
+        "tokens": 6220,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 26,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.3",
+          "FM-2.6"
+        ],
+        "tokens": 34566,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_26",
@@ -1184,7 +2056,7 @@
       "gt_step": 33,
       "gt_agent": "FileSurfer",
       "gt_fm": [],
-      "l1_ms": 8.5,
+      "l1_ms": 6.47,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -1201,7 +2073,27 @@
       ],
       "l1_agent": "FileSurfer",
       "raw_tokens": 8526,
-      "compressed_tokens": 2073
+      "compressed_tokens": 2073,
+      "l2": {
+        "step": 15,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.2",
+          "FM-2.3"
+        ],
+        "tokens": 10852,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 14,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.2",
+          "FM-2.3"
+        ],
+        "tokens": 18839,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_55",
@@ -1210,14 +2102,32 @@
       "gt_step": 19,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 13.73,
+      "l1_ms": 13.59,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 12256,
-      "compressed_tokens": 1397
+      "compressed_tokens": 1397,
+      "l2": {
+        "step": 27,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 6190,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 6,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 20786,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_32",
@@ -1226,14 +2136,35 @@
       "gt_step": 7,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 2.04,
+      "l1_ms": 2.44,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 4283,
-      "compressed_tokens": 619
+      "compressed_tokens": 619,
+      "l2": {
+        "step": 10,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.3"
+        ],
+        "tokens": 2626,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 10,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 6970,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_54",
@@ -1242,14 +2173,34 @@
       "gt_step": 16,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 4.01,
+      "l1_ms": 4.23,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 5275,
-      "compressed_tokens": 803
+      "compressed_tokens": 803,
+      "l2": {
+        "step": 16,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1",
+          "FM-2.5"
+        ],
+        "tokens": 5115,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 16,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1",
+          "FM-2.5"
+        ],
+        "tokens": 13724,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_1",
@@ -1258,7 +2209,7 @@
       "gt_step": 13,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 8.36,
+      "l1_ms": 8.15,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1273,7 +2224,23 @@
       ],
       "l1_agent": "WebSurfer",
       "raw_tokens": 8824,
-      "compressed_tokens": 1239
+      "compressed_tokens": 1239,
+      "l2": {
+        "step": 23,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.3"
+        ],
+        "tokens": 9325,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 29,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 20996,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_31",
@@ -1282,14 +2249,34 @@
       "gt_step": 10,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 8.84,
+      "l1_ms": 8.68,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 9084,
-      "compressed_tokens": 1151
+      "compressed_tokens": 1151,
+      "l2": {
+        "step": 11,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 6169,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 10,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 15975,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_9",
@@ -1298,7 +2285,7 @@
       "gt_step": 26,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 81.9,
+      "l1_ms": 78.88,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1313,7 +2300,27 @@
       ],
       "l1_agent": "Orchestrator (thought)",
       "raw_tokens": 32086,
-      "compressed_tokens": 3182
+      "compressed_tokens": 3182,
+      "l2": {
+        "step": 12,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1",
+          "FM-2.5"
+        ],
+        "tokens": 10983,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 25,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.3",
+          "FM-2.5"
+        ],
+        "tokens": 45636,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_3",
@@ -1322,7 +2329,7 @@
       "gt_step": 33,
       "gt_agent": "WebSurfer",
       "gt_fm": [],
-      "l1_ms": 86.68,
+      "l1_ms": 83.87,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -1339,7 +2346,24 @@
       ],
       "l1_agent": "Orchestrator (-> WebSurfer)",
       "raw_tokens": 30909,
-      "compressed_tokens": 3376
+      "compressed_tokens": 3376,
+      "l2": {
+        "step": 23,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-1.3",
+          "FM-2.6"
+        ],
+        "tokens": 9670,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 93,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 43195,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_45",
@@ -1363,7 +2387,21 @@
       ],
       "l1_agent": "Orchestrator (thought)",
       "raw_tokens": 6973,
-      "compressed_tokens": 1024
+      "compressed_tokens": 1024,
+      "raw_llm": {
+        "step": 12,
+        "agent": "WebSurfer",
+        "fm": [],
+        "tokens": 11577,
+        "error": null
+      },
+      "l2": {
+        "step": 21,
+        "agent": "Orchestrator",
+        "fm": [],
+        "tokens": 12519,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_19",
@@ -1372,7 +2410,7 @@
       "gt_step": 51,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 49.33,
+      "l1_ms": 46.53,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1387,7 +2425,26 @@
       ],
       "l1_agent": "Orchestrator (termination condition)",
       "raw_tokens": 25453,
-      "compressed_tokens": 2363
+      "compressed_tokens": 2363,
+      "l2": {
+        "step": 45,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.3"
+        ],
+        "tokens": 6552,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 18,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-2.3",
+          "FM-2.6"
+        ],
+        "tokens": 35065,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_36",
@@ -1396,7 +2453,7 @@
       "gt_step": 10,
       "gt_agent": "Orchestrator",
       "gt_fm": [],
-      "l1_ms": 83.04,
+      "l1_ms": 80.61,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1411,7 +2468,25 @@
       ],
       "l1_agent": "Orchestrator (thought)",
       "raw_tokens": 35450,
-      "compressed_tokens": 2884
+      "compressed_tokens": 2884,
+      "l2": {
+        "step": 10,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 8225,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 10,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 51729,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_13",
@@ -1420,7 +2495,7 @@
       "gt_step": 13,
       "gt_agent": "Websurfer",
       "gt_fm": [],
-      "l1_ms": 25.46,
+      "l1_ms": 27.13,
       "l1_codes": [
         "REPEATED_CALL_LOOP"
       ],
@@ -1435,7 +2510,26 @@
       ],
       "l1_agent": "Orchestrator (-> WebSurfer)",
       "raw_tokens": 15588,
-      "compressed_tokens": 2103
+      "compressed_tokens": 2103,
+      "l2": {
+        "step": 13,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-2.5"
+        ],
+        "tokens": 5664,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 13,
+        "agent": "WebSurfer",
+        "fm": [
+          "FM-1.1",
+          "FM-2.5"
+        ],
+        "tokens": 21708,
+        "error": null
+      }
     },
     {
       "id": "ww_hand_53",
@@ -1444,14 +2538,33 @@
       "gt_step": 25,
       "gt_agent": "Assistant",
       "gt_fm": [],
-      "l1_ms": 7.85,
+      "l1_ms": 6.84,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 8409,
-      "compressed_tokens": 1106
+      "compressed_tokens": 1106,
+      "l2": {
+        "step": 23,
+        "agent": "Orchestrator",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 4556,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 22,
+        "agent": "Orchestrator (thought)",
+        "fm": [
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 13399,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_96",
@@ -1460,7 +2573,7 @@
       "gt_step": 2,
       "gt_agent": "Data_Retrieval_Expert",
       "gt_fm": [],
-      "l1_ms": 1.62,
+      "l1_ms": 1.23,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1475,7 +2588,27 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 2702,
-      "compressed_tokens": 1178
+      "compressed_tokens": 1178,
+      "l2": {
+        "step": 2,
+        "agent": "Data_Retrieval_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 3822,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 8,
+        "agent": "Data_Retrieval_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 15272,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_73",
@@ -1484,14 +2617,35 @@
       "gt_step": 2,
       "gt_agent": "VideoAnalysis_Expert",
       "gt_fm": [],
-      "l1_ms": 0.42,
+      "l1_ms": 0.43,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1435,
-      "compressed_tokens": 492
+      "compressed_tokens": 492,
+      "raw_llm": {
+        "step": 2,
+        "agent": "VideoAnalysis_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-1.2"
+        ],
+        "tokens": 4423,
+        "error": null
+      },
+      "l2": {
+        "step": 2,
+        "agent": "VideoAnalysis_Expert",
+        "fm": [
+          "FM-1.2",
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 3619,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_24",
@@ -1500,7 +2654,7 @@
       "gt_step": 1,
       "gt_agent": "PythonDebugging_Expert",
       "gt_fm": [],
-      "l1_ms": 0.75,
+      "l1_ms": 0.76,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1514,7 +2668,27 @@
       ],
       "l1_agent": "PythonDebugging_Expert",
       "raw_tokens": 2157,
-      "compressed_tokens": 806
+      "compressed_tokens": 806,
+      "l2": {
+        "step": 1,
+        "agent": "PythonDebugging_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 2453,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 1,
+        "agent": "PythonDebugging_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 3887,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_110",
@@ -1523,7 +2697,7 @@
       "gt_step": 6,
       "gt_agent": "Verification_Expert",
       "gt_fm": [],
-      "l1_ms": 3.78,
+      "l1_ms": 3.21,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1538,7 +2712,29 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 13038,
-      "compressed_tokens": 1099
+      "compressed_tokens": 1099,
+      "l2": {
+        "step": 6,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 3535,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 6,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 17592,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_109",
@@ -1547,7 +2743,7 @@
       "gt_step": 2,
       "gt_agent": "Verification_Expert",
       "gt_fm": [],
-      "l1_ms": 2.81,
+      "l1_ms": 2.94,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED",
         "UNHANDLED_TOOL_ERROR"
@@ -1564,7 +2760,28 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 6959,
-      "compressed_tokens": 1544
+      "compressed_tokens": 1544,
+      "raw_llm": {
+        "step": 10,
+        "agent": "Grocery_Expert",
+        "fm": [
+          "FM-3.1",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 12902,
+        "error": null
+      },
+      "l2": {
+        "step": 4,
+        "agent": "Grocery_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 11146,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_29",
@@ -1573,7 +2790,7 @@
       "gt_step": 4,
       "gt_agent": "WebServing_Expert",
       "gt_fm": [],
-      "l1_ms": 3.93,
+      "l1_ms": 3.37,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1588,7 +2805,28 @@
       ],
       "l1_agent": "Validation_Expert",
       "raw_tokens": 5543,
-      "compressed_tokens": 1301
+      "compressed_tokens": 1301,
+      "l2": {
+        "step": 4,
+        "agent": "WebServing_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 4783,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 4,
+        "agent": "WebServing_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.1",
+          "FM-3.2"
+        ],
+        "tokens": 9188,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_11",
@@ -1612,7 +2850,25 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 3474,
-      "compressed_tokens": 941
+      "compressed_tokens": 941,
+      "l2": {
+        "step": 7,
+        "agent": "InformationVerification_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 2741,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 2,
+        "agent": "DataAnalysis_Expert",
+        "fm": [
+          "FM-2.6"
+        ],
+        "tokens": 10220,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_26",
@@ -1621,14 +2877,34 @@
       "gt_step": 4,
       "gt_agent": "WomenInComputerScienceHistory_Expert",
       "gt_fm": [],
-      "l1_ms": 1.93,
+      "l1_ms": 1.92,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 4057,
-      "compressed_tokens": 558
+      "compressed_tokens": 558,
+      "l2": {
+        "step": 9,
+        "agent": "Statistics_Expert",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1"
+        ],
+        "tokens": 2658,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 4,
+        "agent": "WomenInComputerScienceHistory_Expert",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 6832,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_83",
@@ -1637,7 +2913,7 @@
       "gt_step": 9,
       "gt_agent": "DataAnalysis_Expert",
       "gt_fm": [],
-      "l1_ms": 1.27,
+      "l1_ms": 1.09,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1652,7 +2928,27 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 2821,
-      "compressed_tokens": 1142
+      "compressed_tokens": 1142,
+      "l2": {
+        "step": 2,
+        "agent": "DataAnalysis_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 5819,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 9,
+        "agent": "DataAnalysis_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.6"
+        ],
+        "tokens": 6656,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_25",
@@ -1661,7 +2957,7 @@
       "gt_step": 5,
       "gt_agent": "ModelEvaluation_Interpretation_Expert",
       "gt_fm": [],
-      "l1_ms": 2.31,
+      "l1_ms": 2.33,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1676,7 +2972,26 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 6014,
-      "compressed_tokens": 1452
+      "compressed_tokens": 1452,
+      "l2": {
+        "step": 4,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-2.3",
+          "FM-3.2"
+        ],
+        "tokens": 5019,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 4,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-2.3"
+        ],
+        "tokens": 11432,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_55",
@@ -1685,7 +3000,7 @@
       "gt_step": 6,
       "gt_agent": "WebServing_Expert",
       "gt_fm": [],
-      "l1_ms": 5.54,
+      "l1_ms": 4.54,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1700,7 +3015,27 @@
       ],
       "l1_agent": "WebServing_Expert",
       "raw_tokens": 5523,
-      "compressed_tokens": 1236
+      "compressed_tokens": 1236,
+      "l2": {
+        "step": 7,
+        "agent": "WebServing_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-1.5",
+          "FM-3.1"
+        ],
+        "tokens": 4673,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 7,
+        "agent": "WebServing_Expert",
+        "fm": [
+          "FM-3.1"
+        ],
+        "tokens": 15576,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_15",
@@ -1709,7 +3044,7 @@
       "gt_step": 7,
       "gt_agent": "Boggle_Board_Expert",
       "gt_fm": [],
-      "l1_ms": 1.65,
+      "l1_ms": 1.72,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1724,7 +3059,25 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 3565,
-      "compressed_tokens": 934
+      "compressed_tokens": 934,
+      "l2": {
+        "step": 5,
+        "agent": "Boggle_Board_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 3708,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 5,
+        "agent": "Boggle_Board_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 7473,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_79",
@@ -1733,7 +3086,7 @@
       "gt_step": 2,
       "gt_agent": "WaybackMachine_Expert",
       "gt_fm": [],
-      "l1_ms": 1.44,
+      "l1_ms": 1.62,
       "l1_codes": [
         "MAX_STEPS_EXCEEDED",
         "UNHANDLED_TOOL_ERROR"
@@ -1750,7 +3103,26 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 3953,
-      "compressed_tokens": 1054
+      "compressed_tokens": 1054,
+      "l2": {
+        "step": 6,
+        "agent": "WaybackMachine_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 4094,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 2,
+        "agent": "WaybackMachine_Expert",
+        "fm": [
+          "FM-2.6"
+        ],
+        "tokens": 9323,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_103",
@@ -1759,7 +3131,7 @@
       "gt_step": 4,
       "gt_agent": "DataVerification_Expert",
       "gt_fm": [],
-      "l1_ms": 3.79,
+      "l1_ms": 3.48,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1774,7 +3146,27 @@
       ],
       "l1_agent": "Eateries_Expert",
       "raw_tokens": 6943,
-      "compressed_tokens": 1269
+      "compressed_tokens": 1269,
+      "raw_llm": {
+        "step": 4,
+        "agent": "DataVerification_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.3"
+        ],
+        "tokens": 10921,
+        "error": null
+      },
+      "l2": {
+        "step": 2,
+        "agent": "Location-Based_Services_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.6"
+        ],
+        "tokens": 8467,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_7",
@@ -1783,7 +3175,7 @@
       "gt_step": 6,
       "gt_agent": "ScientificPaperAnalysis_Expert",
       "gt_fm": [],
-      "l1_ms": 1.53,
+      "l1_ms": 1.6,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1798,7 +3190,26 @@
       ],
       "l1_agent": "ScientificPaperAnalysis_Expert",
       "raw_tokens": 2653,
-      "compressed_tokens": 1226
+      "compressed_tokens": 1226,
+      "l2": {
+        "step": 5,
+        "agent": "ScientificPaperAnalysis_Expert",
+        "fm": [
+          "FM-2.3",
+          "FM-2.6"
+        ],
+        "tokens": 2634,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 5,
+        "agent": "ScientificPaperAnalysis_Expert",
+        "fm": [
+          "FM-2.3"
+        ],
+        "tokens": 5774,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_38",
@@ -1807,14 +3218,32 @@
       "gt_step": 3,
       "gt_agent": "Polish_TV_Series_Expert",
       "gt_fm": [],
-      "l1_ms": 0.37,
+      "l1_ms": 0.45,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1204,
-      "compressed_tokens": 442
+      "compressed_tokens": 442,
+      "raw_llm": {
+        "step": 3,
+        "agent": "Polish_TV_Series_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 2645,
+        "error": null
+      },
+      "l2": {
+        "step": 3,
+        "agent": "Polish_TV_Series_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 5208,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_47",
@@ -1823,14 +3252,34 @@
       "gt_step": 2,
       "gt_agent": "Mesopotamian_Number_Systems_Expert",
       "gt_fm": [],
-      "l1_ms": 0.72,
+      "l1_ms": 0.77,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1432,
-      "compressed_tokens": 458
+      "compressed_tokens": 458,
+      "raw_llm": {
+        "step": 2,
+        "agent": "Mesopotamian_Number_Systems_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.3"
+        ],
+        "tokens": 3919,
+        "error": null
+      },
+      "l2": {
+        "step": 2,
+        "agent": "Mesopotamian_Number_Systems_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 4741,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_112",
@@ -1839,7 +3288,7 @@
       "gt_step": 5,
       "gt_agent": "HistoricalWeatherData_Expert",
       "gt_fm": [],
-      "l1_ms": 1.29,
+      "l1_ms": 1.12,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1854,7 +3303,27 @@
       ],
       "l1_agent": "HistoricalWeatherData_Expert",
       "raw_tokens": 3262,
-      "compressed_tokens": 1433
+      "compressed_tokens": 1433,
+      "l2": {
+        "step": 7,
+        "agent": "Statistics_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 6618,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 5,
+        "agent": "HistoricalWeatherData_Expert",
+        "fm": [
+          "FM-1.2",
+          "FM-2.6"
+        ],
+        "tokens": 10678,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_94",
@@ -1863,14 +3332,33 @@
       "gt_step": 9,
       "gt_agent": "AnimalBehavior_Expert",
       "gt_fm": [],
-      "l1_ms": 1.3,
+      "l1_ms": 1.43,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 2932,
-      "compressed_tokens": 592
+      "compressed_tokens": 592,
+      "l2": {
+        "step": 9,
+        "agent": "AnimalBehavior_Expert",
+        "fm": [
+          "FM-2.6"
+        ],
+        "tokens": 4121,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 7,
+        "agent": "BirdSpeciesIdentification_Expert",
+        "fm": [
+          "FM-2.3",
+          "FM-2.6"
+        ],
+        "tokens": 6362,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_108",
@@ -1879,7 +3367,7 @@
       "gt_step": 9,
       "gt_agent": "Corporate_Governance_Expert",
       "gt_fm": [],
-      "l1_ms": 10.08,
+      "l1_ms": 9.97,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1894,7 +3382,27 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 17016,
-      "compressed_tokens": 978
+      "compressed_tokens": 978,
+      "l2": {
+        "step": 5,
+        "agent": "DataVerification_Expert",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 3702,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 3,
+        "agent": "Corporate_Governance_Expert",
+        "fm": [
+          "FM-2.5",
+          "FM-3.2"
+        ],
+        "tokens": 24945,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_49",
@@ -1903,7 +3411,7 @@
       "gt_step": 3,
       "gt_agent": "Validation_Expert",
       "gt_fm": [],
-      "l1_ms": 2.55,
+      "l1_ms": 1.96,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -1918,7 +3426,26 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 4050,
-      "compressed_tokens": 1178
+      "compressed_tokens": 1178,
+      "l2": {
+        "step": 7,
+        "agent": "Validation_Expert",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 3565,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 5,
+        "agent": "DataExtraction_Expert",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 7631,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_19",
@@ -1927,7 +3454,7 @@
       "gt_step": 1,
       "gt_agent": "Debugging_Problem_Solving_Expert",
       "gt_fm": [],
-      "l1_ms": 0.52,
+      "l1_ms": 0.5,
       "l1_codes": [
         "REPEATED_CALL_LOOP",
         "UNHANDLED_TOOL_ERROR"
@@ -1944,7 +3471,27 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 1491,
-      "compressed_tokens": 1043
+      "compressed_tokens": 1043,
+      "l2": {
+        "step": 1,
+        "agent": "Debugging_Problem_Solving_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 3295,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 1,
+        "agent": "Debugging_Problem_Solving_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 3685,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_58",
@@ -1953,14 +3500,33 @@
       "gt_step": 2,
       "gt_agent": "Verification_Expert",
       "gt_fm": [],
-      "l1_ms": 0.42,
+      "l1_ms": 0.48,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1443,
-      "compressed_tokens": 455
+      "compressed_tokens": 455,
+      "l2": {
+        "step": 4,
+        "agent": "Python_ScikitLearn_StatisticalAnalysis_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 2552,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 2,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 3384,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_57",
@@ -1969,14 +3535,34 @@
       "gt_step": 1,
       "gt_agent": "TextExtraction_Expert",
       "gt_fm": [],
-      "l1_ms": 0.76,
+      "l1_ms": 0.92,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 2516,
-      "compressed_tokens": 394
+      "compressed_tokens": 394,
+      "l2": {
+        "step": 3,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-2.5",
+          "FM-3.3"
+        ],
+        "tokens": 2932,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 3,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 7972,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_27",
@@ -1985,7 +3571,7 @@
       "gt_step": 2,
       "gt_agent": "DataVerification_Expert",
       "gt_fm": [],
-      "l1_ms": 1.01,
+      "l1_ms": 1.07,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2000,7 +3586,26 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 2997,
-      "compressed_tokens": 1020
+      "compressed_tokens": 1020,
+      "raw_llm": {
+        "step": 4,
+        "agent": "MarioKart8Deluxe_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 6661,
+        "error": null
+      },
+      "l2": {
+        "step": 2,
+        "agent": "DataVerification_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 5548,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_51",
@@ -2009,7 +3614,7 @@
       "gt_step": 1,
       "gt_agent": "PythonDebugging_Expert",
       "gt_fm": [],
-      "l1_ms": 0.39,
+      "l1_ms": 0.43,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2023,7 +3628,26 @@
       ],
       "l1_agent": "PythonDebugging_Expert",
       "raw_tokens": 1746,
-      "compressed_tokens": 610
+      "compressed_tokens": 610,
+      "l2": {
+        "step": 1,
+        "agent": "PythonDebugging_Expert",
+        "fm": [
+          "FM-2.3",
+          "FM-3.2"
+        ],
+        "tokens": 1902,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 1,
+        "agent": "PythonDebugging_Expert",
+        "fm": [
+          "FM-2.3"
+        ],
+        "tokens": 4121,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_120",
@@ -2032,7 +3656,7 @@
       "gt_step": 9,
       "gt_agent": "Vegan_Food_Expert",
       "gt_fm": [],
-      "l1_ms": 3.07,
+      "l1_ms": 3.44,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2047,7 +3671,27 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 5005,
-      "compressed_tokens": 1163
+      "compressed_tokens": 1163,
+      "l2": {
+        "step": 6,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 4043,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 8,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 11194,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_67",
@@ -2056,7 +3700,7 @@
       "gt_step": 5,
       "gt_agent": "Verification_Expert",
       "gt_fm": [],
-      "l1_ms": 1.07,
+      "l1_ms": 1.28,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2071,7 +3715,26 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 2864,
-      "compressed_tokens": 991
+      "compressed_tokens": 991,
+      "raw_llm": {
+        "step": 2,
+        "agent": "VideoContentAnalysis_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 4414,
+        "error": null
+      },
+      "l2": {
+        "step": 2,
+        "agent": "VideoContentAnalysis_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 5001,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_106",
@@ -2080,14 +3743,36 @@
       "gt_step": 1,
       "gt_agent": "DataAnalysis_Expert",
       "gt_fm": [],
-      "l1_ms": 0.41,
+      "l1_ms": 0.43,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1515,
-      "compressed_tokens": 428
+      "compressed_tokens": 428,
+      "raw_llm": {
+        "step": 2,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 3925,
+        "error": null
+      },
+      "l2": {
+        "step": 2,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 4156,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_87",
@@ -2096,7 +3781,7 @@
       "gt_step": 2,
       "gt_agent": "Music_Critic_Expert",
       "gt_fm": [],
-      "l1_ms": 0.84,
+      "l1_ms": 0.88,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2111,7 +3796,27 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 2471,
-      "compressed_tokens": 905
+      "compressed_tokens": 905,
+      "l2": {
+        "step": 5,
+        "agent": "MusicHistorian_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 5394,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 2,
+        "agent": "Music_Critic_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 6145,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_61",
@@ -2120,7 +3825,7 @@
       "gt_step": 6,
       "gt_agent": "PythonProgramming_Expert",
       "gt_fm": [],
-      "l1_ms": 1.51,
+      "l1_ms": 1.66,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2135,7 +3840,25 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 2324,
-      "compressed_tokens": 1175
+      "compressed_tokens": 1175,
+      "l2": {
+        "step": 3,
+        "agent": "PythonProgramming_Expert",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 5015,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 3,
+        "agent": "PythonProgramming_Expert",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 5935,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_125",
@@ -2144,14 +3867,34 @@
       "gt_step": 6,
       "gt_agent": "MartialArts_Expert",
       "gt_fm": [],
-      "l1_ms": 1.09,
+      "l1_ms": 1.11,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 2244,
-      "compressed_tokens": 558
+      "compressed_tokens": 558,
+      "l2": {
+        "step": 4,
+        "agent": "NYC_Local_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 6093,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 4,
+        "agent": "NYC_Local_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 6949,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_8",
@@ -2160,7 +3903,7 @@
       "gt_step": 5,
       "gt_agent": "AlgorithmDesign_Expert",
       "gt_fm": [],
-      "l1_ms": 1.54,
+      "l1_ms": 2.13,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2174,7 +3917,26 @@
       ],
       "l1_agent": "Excel_Expert",
       "raw_tokens": 4413,
-      "compressed_tokens": 955
+      "compressed_tokens": 955,
+      "l2": {
+        "step": 5,
+        "agent": "AlgorithmDesign_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 5925,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 5,
+        "agent": "AlgorithmDesign_Expert",
+        "fm": [
+          "FM-2.5",
+          "FM-3.2"
+        ],
+        "tokens": 10263,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_81",
@@ -2183,14 +3945,36 @@
       "gt_step": 6,
       "gt_agent": "DataVerification_Expert",
       "gt_fm": [],
-      "l1_ms": 0.51,
+      "l1_ms": 0.71,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1598,
-      "compressed_tokens": 549
+      "compressed_tokens": 549,
+      "l2": {
+        "step": 6,
+        "agent": "DataVerification_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 2151,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 6,
+        "agent": "DataVerification_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 6221,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_70",
@@ -2199,7 +3983,7 @@
       "gt_step": 1,
       "gt_agent": "PythonDebugging_Expert",
       "gt_fm": [],
-      "l1_ms": 0.32,
+      "l1_ms": 0.44,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2214,7 +3998,27 @@
       ],
       "l1_agent": "PythonDebugging_Expert",
       "raw_tokens": 1694,
-      "compressed_tokens": 811
+      "compressed_tokens": 811,
+      "l2": {
+        "step": 1,
+        "agent": "PythonDebugging_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 2096,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 1,
+        "agent": "PythonDebugging_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.3"
+        ],
+        "tokens": 4040,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_93",
@@ -2223,14 +4027,36 @@
       "gt_step": 5,
       "gt_agent": "FilmCritic_Expert",
       "gt_fm": [],
-      "l1_ms": 0.35,
+      "l1_ms": 0.46,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 1244,
-      "compressed_tokens": 461
+      "compressed_tokens": 461,
+      "raw_llm": {
+        "step": 5,
+        "agent": "FilmCritic_Expert",
+        "fm": [
+          "FM-1.5",
+          "FM-3.1",
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 6448,
+        "error": null
+      },
+      "l2": {
+        "step": 5,
+        "agent": "FilmCritic_Expert",
+        "fm": [
+          "FM-3.2",
+          "FM-3.3"
+        ],
+        "tokens": 11768,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_82",
@@ -2239,14 +4065,35 @@
       "gt_step": 5,
       "gt_agent": "Marathon_Expert",
       "gt_fm": [],
-      "l1_ms": 0.98,
+      "l1_ms": 0.96,
       "l1_codes": [],
       "l1_fm": [],
       "l1_top1": null,
       "l1_top3": [],
       "l1_agent": null,
       "raw_tokens": 2198,
-      "compressed_tokens": 498
+      "compressed_tokens": 498,
+      "l2": {
+        "step": 2,
+        "agent": "CelestialPhysics_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 5235,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 2,
+        "agent": "CelestialPhysics_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 12121,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_17",
@@ -2255,7 +4102,7 @@
       "gt_step": 5,
       "gt_agent": "Statistics_Expert",
       "gt_fm": [],
-      "l1_ms": 1.48,
+      "l1_ms": 1.66,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2270,7 +4117,26 @@
       ],
       "l1_agent": "Statistics_Expert",
       "raw_tokens": 2867,
-      "compressed_tokens": 917
+      "compressed_tokens": 917,
+      "l2": {
+        "step": 5,
+        "agent": "Statistics_Expert",
+        "fm": [
+          "FM-1.1"
+        ],
+        "tokens": 4425,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 2,
+        "agent": "Verification_Expert",
+        "fm": [
+          "FM-2.6",
+          "FM-3.2"
+        ],
+        "tokens": 7117,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_85",
@@ -2279,7 +4145,7 @@
       "gt_step": 7,
       "gt_agent": "BenAndJerrysFlavors_Expert",
       "gt_fm": [],
-      "l1_ms": 2.87,
+      "l1_ms": 4.1,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2294,7 +4160,27 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 5960,
-      "compressed_tokens": 964
+      "compressed_tokens": 964,
+      "l2": {
+        "step": 4,
+        "agent": "WebServing_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 7155,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 4,
+        "agent": "WebServing_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 9850,
+        "error": null
+      }
     },
     {
       "id": "ww_algo_59",
@@ -2303,7 +4189,7 @@
       "gt_step": 2,
       "gt_agent": "DataExtraction_Expert",
       "gt_fm": [],
-      "l1_ms": 2.21,
+      "l1_ms": 2.48,
       "l1_codes": [
         "UNHANDLED_TOOL_ERROR"
       ],
@@ -2318,7 +4204,26 @@
       ],
       "l1_agent": "Computer_terminal",
       "raw_tokens": 4583,
-      "compressed_tokens": 1843
+      "compressed_tokens": 1843,
+      "l2": {
+        "step": 1,
+        "agent": "DataExtraction_Expert",
+        "fm": [
+          "FM-3.2"
+        ],
+        "tokens": 6003,
+        "error": null
+      },
+      "raw_llm": {
+        "step": 7,
+        "agent": "DataVerification_Expert",
+        "fm": [
+          "FM-1.1",
+          "FM-3.2"
+        ],
+        "tokens": 8876,
+        "error": null
+      }
     }
   ]
 }
