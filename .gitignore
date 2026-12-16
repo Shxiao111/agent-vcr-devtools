@@ -13,3 +13,9 @@ eval/data/
 .env
 .pytest_cache/
 web/tsconfig.tsbuildinfo
+
+# Local planning & agent handoff docs
+CLAUDE.md
+handoff.md
+PLAN.md
+RESEARCH.md
