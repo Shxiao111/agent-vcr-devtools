@@ -1,4 +1,4 @@
-"""Four self-validation experiments (PLAN.md §6). Every number written to eval/results/ is measured on this machine.
+"""Four self-validation experiments. Every number written to eval/results/ is measured on this machine.
 
   exp1 perf      proxy TTFT overhead (concurrency 1/10/30), proxy RSS, MCP stdio round-trip overhead, `agentvcr ui` cold start
   exp2 matcher   30 perturbed replay scenarios (3 recorded runs x 10 perturbations): strict vs canonical vs 3-level+cursor,

@@ -169,8 +169,6 @@ L2 归因与 LLM Judge 使用任意 OpenAI 兼容端点：`AGENTVCR_L2_BASE_URL`
 
 ## 开发
 
-见 [CLAUDE.md](CLAUDE.md)（目录、命令、架构不变量、Windows 注意事项）与 [handoff.md](handoff.md)（交付与验收记录）。
-
 ```bash
 uv run pytest -q -p no:cacheprovider tests      # 单元 + 端到端
 cd web && npm run build
