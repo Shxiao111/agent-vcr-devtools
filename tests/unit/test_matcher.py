@@ -1,3 +1,9 @@
+import json
+import time
+from pathlib import Path
+
+import pytest
+
 from agentvcr.replay.matcher import Matcher, canonical_key, canonicalize, strict_key
 from agentvcr.schemas import Entry
 
@@ -68,3 +74,77 @@ def test_fuzzy_needs_every_message_close():
     assert not m.match("llm", "/v1/chat/completions", other).hit  # global Jaccard is high (shared tools) but the task changed
     edited = {"model": "m", "tools": tools, "messages": [{**sysm, "content": sysm["content"] + " Be concise."}, rec.request["messages"][1]]}
     assert m.match("llm", "/v1/chat/completions", edited).level == "fuzzy"
+
+
+PAIRS = json.loads((Path(__file__).parents[2] / "eval" / "matcher_pairs.json").read_text(encoding="utf-8"))
+
+
+def replay_pair(p, **kw):
+    """Record p["recorded"], replay p["live"]."""
+    make = (lambda v: mcp(1, "tool", v)) if p.get("kind") == "mcp" else (lambda v: llm(1, v))
+    rec, live = make(p["recorded"]), make(p["live"])
+    return Matcher([rec], **kw).match(rec.kind, rec.endpoint, live.request)
+
+
+@pytest.mark.parametrize("p", [p for p in PAIRS if p["class"] in ("number", "negation")], ids=lambda p: str(p["live"])[:50])
+def test_changed_number_or_negation_never_fuzzy_hits(p):
+    r = replay_pair(p)
+    assert not r.hit and r.closest_seq == 1 and r.diff
+
+
+@pytest.mark.parametrize("p", [p for p in PAIRS if p["class"] == "benign"], ids=lambda p: str(p["live"])[:50])
+def test_benign_rewording_passes_the_guard(p):
+    assert replay_pair(p, threshold=0.6).level == "fuzzy"
+
+
+def test_guard_covers_system_prompt_and_tool_results_behind_big_schemas():
+    tools = [{"type": "function", "function": {"name": f"tool_{i}", "description": f"does thing number {i} with files"}} for i in range(30)]
+    sysm = "You are a careful ops assistant. Do not email customers. Report the results to the team lead."
+
+    def req(system=sysm, result='{"open": 3, "done": 7}', args='{"dir": "notes", "limit": 10, "all": true}'):
+        return {"model": "m", "tools": tools, "messages": [
+            {"role": "system", "content": system}, {"role": "user", "content": "count the todo items"},
+            {"role": "assistant", "tool_calls": [{"id": "call_abc123", "type": "function", "function": {"name": "count", "arguments": args}}]},
+            {"role": "tool", "tool_call_id": "call_abc123", "content": result}]}
+    rec = Entry(seq=1, kind="llm", endpoint="/v1/chat/completions", request=req(), response={"n": 1})
+
+    def level(**kw):
+        return Matcher([rec]).match("llm", rec.endpoint, req(**kw)).level
+    assert level(system=sysm.replace("Do not email", "Do email")) is None
+    assert level(result='{"open": 4, "done": 7}') is None
+    assert level(result='{"open": 7, "done": 3}') is None  # same digits, swapped
+    assert level(args='{"dir": "notes", "limit": 100, "all": true}') is None
+    assert level(args='{"all":true,"limit":10,"dir":"notes"}') == "fuzzy"  # re-serialized arguments are not a change
+    assert level(system=sysm + " Be concise.") == "fuzzy"
+
+
+def test_guard_sees_ids_used_as_keys_and_survives_hostile_nesting():
+    assert not replay_pair({"kind": "mcp", "recorded": {"set": {"42": "shipped"}}, "live": {"set": {"43": "shipped"}}}).hit
+    deep = "[" * 100_000
+    assert replay_pair({"recorded": deep + " open the notes file please", "live": deep + " open the notes file"}).level == "fuzzy"
+
+
+def test_guard_picks_the_recording_with_the_right_number():
+    text = "Look up order {} in the billing system and write a one paragraph summary for the support team"
+    m = Matcher([llm(1, text.format(41)), llm(2, text.format(42))])
+    assert m.match("llm", "/v1/chat/completions", llm(9, "Please " + text.format(42)).request).entry.seq == 2
+
+
+def test_mcp_handshake_survives_client_version_bump():
+    def init(v):
+        return {"method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {"roots": {"listChanged": True}},
+                                                   "clientInfo": {"name": "acme agent client", "version": v}}}
+    rec = Entry(seq=1, kind="mcp", provider="mcp", endpoint="initialize", request=init("1.26.0"), response={"result": {}})
+    assert Matcher([rec]).match("mcp", "initialize", init("1.27.0")).level == "fuzzy"
+
+
+def test_miss_diff_shows_the_changed_number_deep_in_a_long_message():
+    pad = "summarize the notes for the team lead " * 20
+    d = replay_pair({"recorded": pad + "order 42", "live": pad + "order 43"}).diff[0]
+    assert d["recorded"].endswith("order 42") and d["live"].endswith("order 43")
+
+
+def test_guard_is_linear_on_base64_like_runs():
+    t0 = time.perf_counter()
+    replay_pair({"recorded": "look at this image " + "A" * 200_000, "live": "look at that image " + "A" * 200_000})
+    assert time.perf_counter() - t0 < 2

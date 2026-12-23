@@ -1,12 +1,14 @@
-"""Four self-validation experiments. Every number written to eval/results/ is measured on this machine.
+"""Five self-validation experiments. Every number written to eval/results/ is measured on this machine.
 
   exp1 perf      proxy TTFT overhead (concurrency 1/10/30), proxy RSS, MCP stdio round-trip overhead, `agentvcr ui` cold start
   exp2 matcher   30 perturbed replay scenarios (3 recorded runs x 10 perturbations): strict vs canonical vs 3-level+cursor,
                  hit rate / prompt-edit hit rate / false hits / write side-effect leak rate
   exp3 diagnose  99 public failure traces (MAST + Who&When): L1 rules vs baselines; L2 / raw-LLM only if AGENTVCR_L2_* is set
   exp4 mttr      10 injected-defect tasks x 5 fix iterations to pass^3=100%: full re-runs vs diagnose + time-travel fork
+  exp5 sweep     fuzzy matcher (threshold, MSG_FLOOR) grid with the number/negation guard off and on: recall on exp2's P1-P9 and
+                 benign rewordings vs false hits on hard negatives (eval/matcher_pairs.json + edited recordings); offline, ~1 min
 
-Run: uv run python eval/run_benchmarks.py [exp1 exp2 exp3 exp4] [--quick]
+Run: uv run python eval/run_benchmarks.py [exp1 exp2 exp3 exp4 exp5] [--quick]
 """
 from __future__ import annotations
 
@@ -339,12 +341,10 @@ PERTURB = {
 CONFIGS = {"strict hash": ("strict",), "canonical": ("strict", "canonical"), "3-level + cursor": ("strict", "canonical", "fuzzy")}
 
 
-def exp2(quick: bool) -> dict:
+def record_bases(tmp: Path) -> dict:
+    """The 3 demo runs exp2 and exp5 perturb, recorded against the local mock LLM."""
     from agentvcr.proxy.llm_proxy import ProxyServer
-    from agentvcr.proxy.session import Session
-    from agentvcr.replay.matcher import Matcher
     from mock_llm_server import create_app as mock_app
-    tmp = Path(tempfile.mkdtemp(prefix="vcr_exp2_"))
     bases = {"openai-stream": {"AGENT_PROVIDER": "openai"}, "anthropic-stream": {"AGENT_PROVIDER": "anthropic"},
              "openai-bug(3x same write)": {"AGENT_PROVIDER": "openai", "AGENT_MODEL": "mock-agent-bug", "AGENT_STREAM": "0"}}
     recs = {}
@@ -352,13 +352,25 @@ def exp2(quick: bool) -> dict:
         for name, env in bases.items():
             s, _ = record_demo(tmp / name.split("(")[0], mock.url, **env)
             recs[name] = s
+    return recs
+
+
+def matchable(s) -> list:
+    return [e for e in sorted(s.entries, key=lambda e: e.seq) if e.kind in ("llm", "mcp")]
+
+
+def exp2(quick: bool) -> dict:
+    from agentvcr.proxy.session import Session
+    from agentvcr.replay.matcher import Matcher
+    tmp = Path(tempfile.mkdtemp(prefix="vcr_exp2_"))
+    recs = record_bases(tmp)
     agg = {c: {"pos": 0, "hit": 0, "wrong": 0, "neg": 0, "false_hit": 0, "writes": 0, "leak": 0,
                "prompt_pos": 0, "prompt_hit": 0} for c in CONFIGS}
     per = {c: {} for c in CONFIGS}
     ours_forwarded_writes, ours_writes = 0, 0
     scenarios = 0
     for bname, s in recs.items():
-        entries = [e for e in sorted(s.entries, key=lambda e: e.seq) if e.kind in ("llm", "mcp")]
+        entries = matchable(s)
         for pname, fn in PERTURB.items():
             scenarios += 1
             random.seed(hash((bname, pname)) & 0xffff)
@@ -401,7 +413,7 @@ def exp2(quick: bool) -> dict:
                         ours_forwarded_writes += d["action"] == "forward"
             rs.close()
     rate = lambda a, b: a / b if b else 0.0  # noqa: E731
-    data = {"scenarios": scenarios, "bases": list(bases), "perturbations": list(PERTURB),
+    data = {"scenarios": scenarios, "bases": list(recs), "perturbations": list(PERTURB),
             "configs": {c: {**a, "hit_rate": rate(a["hit"], a["pos"]), "prompt_edit_hit_rate": rate(a["prompt_hit"], a["prompt_pos"]),
                             "false_hit_rate": rate(a["false_hit"], a["neg"]), "write_leak_rate_naive_policy": rate(a["leak"], a["writes"])}
                         for c, a in agg.items()},
@@ -413,7 +425,7 @@ def exp2(quick: bool) -> dict:
     c = data["configs"]
     md = "\n".join([
         "# exp2 — cassette matching & side-effect isolation", "",
-        f"{scenarios} scenarios = 3 recorded demo runs ({', '.join(bases)}) x 10 request perturbations applied at replay time. "
+        f"{scenarios} scenarios = 3 recorded demo runs ({', '.join(recs)}) x 10 request perturbations applied at replay time. "
         "A hit counts only if it returns the recording of the *same* step. P10 changes semantics, so the right answer is a miss.", "",
         "| metric | " + " | ".join(CONFIGS) + " |", "|---|---|---|---|",
         "| hit rate (P1–P9 steps) | " + " | ".join(f"{c[k]['hit_rate']:.1%}" for k in CONFIGS) + " |",
@@ -658,10 +670,127 @@ def exp4(quick: bool) -> dict:
     return data
 
 
+# =============================================================================================== exp5
+def _bump_number(kind: str, req: dict) -> tuple[dict, bool]:
+    """First standalone integer in the messages / tool arguments + 1. Returns (req, expect_hit): no number, no change."""
+    done = []
+
+    def bump(v):
+        if done or isinstance(v, bool) or not isinstance(v, (int, str)):
+            return v
+        new = v + 1 if isinstance(v, int) else re.sub(r"(?<![\w:.-])\d+(?![\w:.-]*\d)", lambda m: str(int(m[0]) + 1), v, count=1)
+        if new != v:
+            done.append(new)
+        return new
+    if kind == "llm":
+        req["messages"] = _walk(req["messages"], bump)
+    elif req.get("method") == "tools/call":
+        req["params"]["arguments"] = _walk(req["params"].get("arguments") or {}, bump)
+    return req, not done
+
+
+def _negate_system(kind: str, req: dict) -> tuple[dict, bool]:
+    return (_system_edit(req, lambda s: s.replace("email the team", "do not email the team")), False) if kind == "llm" else (req, True)
+
+
+def exp5(quick: bool) -> dict:
+    from agentvcr.replay import matcher
+    from agentvcr.schemas import Entry
+    thresholds = (0.8,) if quick else (0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95)
+    floors = (0.5,) if quick else (0.0, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+    tmp = Path(tempfile.mkdtemp(prefix="vcr_exp5_"))
+    recs = record_bases(tmp)
+    shutil.rmtree(tmp, ignore_errors=True)
+    # case = (recorded entries, [(group, live entry, seq that must be replayed or None = must miss)])
+    cases = []
+    for s in recs.values():
+        entries = matchable(s)
+        for pname, fn in {**PERTURB, "number +1": _bump_number, "negation": _negate_system}.items():
+            steps = []
+            for e in entries:
+                r, expect = fn(e.kind, copy.deepcopy(e.request))
+                group = "pos_recorded" if expect else "neg_p10" if pname.startswith("P10") else "neg_recorded"
+                steps.append((group, e.model_copy(update={"request": r}), e.seq if expect else None))
+            if pname in PERTURB:
+                cases.append((entries, steps))
+            else:  # unchanged steps are P1 again: keep them for the occurrence cursor, don't count them twice
+                cases.append((entries, [(g if want is None else None, e, want) for g, e, want in steps]))
+    agent_req = next(e for e in matchable(recs["openai-stream"]) if e.kind == "llm").request
+    group_of = {"benign": "pos_pairs", "number": "neg_number", "negation": "neg_negation", "unguarded": "neg_unguarded"}
+    for p in json.loads((EVAL / "matcher_pairs.json").read_text(encoding="utf-8")):
+        def bare(v):
+            return Entry(seq=1, kind="llm", endpoint="/v1/chat/completions", request={"model": "m", "messages": [{"role": "user", "content": v}]})
+
+        def in_agent(v):  # the same text as the task of a real agent request: shared system prompt + tool schemas
+            msgs = [{**m, "content": v} if m["role"] == "user" else m for m in agent_req["messages"]]
+            return Entry(seq=1, kind="llm", endpoint="/v1/chat/completions", request={**agent_req, "messages": msgs})
+
+        def call(v):
+            return Entry(seq=1, kind="mcp", endpoint="tools/call", tool_name="t",
+                         request={"method": "tools/call", "params": {"name": "t", "arguments": v}})
+        for make in (call,) if p.get("kind") == "mcp" else (bare, in_agent):
+            cases.append(([make(p["recorded"])], [(group_of[p["class"]], make(p["live"]), 1 if p["class"] == "benign" else None)]))
+
+    def run(threshold: float) -> dict[str, list[int]]:
+        n: dict[str, list[int]] = {}
+        for entries, steps in cases:
+            m = matcher.Matcher(entries, threshold=threshold)
+            for group, e, want in steps:
+                res = m.match(e.kind, e.endpoint, e.request)
+                if group:
+                    c = n.setdefault(group, [0, 0])
+                    c[0] += res.hit if want is None else res.hit and res.entry.seq == want
+                    c[1] += 1
+        return n
+    grid, saved = [], (matcher.MSG_FLOOR, matcher.critical)
+    try:
+        for guard in (False, True):
+            matcher.critical = saved[1] if guard else lambda req, llm: []
+            for f in floors:
+                matcher.MSG_FLOOR = f
+                grid += [{"guard": guard, "threshold": t, "msg_floor": f, "hits": run(t)} for t in thresholds]
+    finally:
+        matcher.MSG_FLOOR, matcher.critical = saved
+    size = {k: v[1] for k, v in grid[0]["hits"].items()}
+    hard = ("neg_number", "neg_negation", "neg_recorded")
+
+    def rate(g: dict, *groups: str) -> str:
+        h, n = (sum(g["hits"][k][i] for k in groups) for i in (0, 1))
+        return f"{h}/{n} ({h / n:.0%})"
+
+    def table(guard: bool, *groups: str) -> list[str]:
+        cell = {(g["threshold"], g["msg_floor"]): rate(g, *groups) for g in grid if g["guard"] == guard}
+        return ["| threshold \\ MSG_FLOOR | " + " | ".join(str(f) for f in floors) + " |", "|---" * (len(floors) + 1) + "|",
+                *(f"| {t} | " + " | ".join(cell[t, f] for f in floors) + " |" for t in thresholds), ""]
+    off, on = (next(g for g in grid if (g["guard"], g["threshold"], g["msg_floor"]) == (v, 0.8, 0.5)) for v in (False, True))
+    label = {"pos_recorded": "recall: exp2 P1–P9 steps", "pos_pairs": "recall: benign rewordings (constructed)",
+             "neg_number": "false hits: number changed (constructed)", "neg_negation": "false hits: negation flipped (constructed)",
+             "neg_recorded": "false hits: number +1 / negation inserted in recorded requests", "neg_p10": "false hits: exp2 P10 (task replaced)",
+             "neg_unguarded": "false hits: antonym / name / number-word / time-unit swaps (**not covered by the guard**)"}
+    data = {"thresholds": thresholds, "msg_floors": floors, "group_sizes": size, "grid": grid}
+    md = "\n".join([
+        "# exp5 — fuzzy matcher: threshold sweep and number/negation guard", "",
+        "All three levels run (strict → canonical → fuzzy) through the real `Matcher`; only `threshold`, `MSG_FLOOR` and the guard "
+        "(`matcher.critical`) vary. Offline: recordings come from the local mock LLM, constructed pairs from `eval/matcher_pairs.json` "
+        "(each LLM pair is tried bare and as the task inside a real agent request with system prompt + tool schemas).", "",
+        "## At the defaults (threshold 0.8, MSG_FLOOR 0.5)", "", "| group | guard off | guard on |", "|---|---|---|",
+        *(f"| {label[k]} | {rate(off, k)} | {rate(on, k)} |" for k in label), "",
+        "## False hits on hard negatives (number + negation, constructed + recorded), guard off", "", *table(False, *hard),
+        "## Same, guard on", "", *table(True, *hard),
+        "## Recall on benign rewordings, guard on", "", *table(True, "pos_pairs"),
+        "## Recall on exp2 P1–P9 steps, guard on", "", *table(True, "pos_recorded"),
+        "## False hits on exp2 P10 (task replaced), guard on", "", *table(True, "neg_p10"),
+        "## False hits outside the guard (antonyms, names, number words, time units, renamed argument), guard on", "", *table(True, "neg_unguarded"),
+        "Limits: the constructed pairs were written together with the guard, so 0 false hits there shows the covered patterns work, "
+        "not a rate to expect on real traffic. The last table is the remaining risk: no threshold in the grid separates those from benign rewordings."])
+    save("exp5_matcher_sweep", data, md)
+    return data
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     quick = "--quick" in sys.argv
-    for name in args or ["exp1", "exp2", "exp3", "exp4"]:
+    for name in args or ["exp1", "exp2", "exp3", "exp4", "exp5"]:
         t0 = time.perf_counter()
         globals()[name](quick)
         print(f"== {name} done in {time.perf_counter() - t0:.1f}s\n", flush=True)

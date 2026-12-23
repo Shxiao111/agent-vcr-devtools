@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest  # the platform the suite is developed and verified on
+    timeout-minutes: 20
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+      # The only type check the project configures is the UI's `tsc -b` (part of `npm run build`); no Python linter is set up.
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: uv sync --locked
+      - run: uv run --locked pytest -q -p no:cacheprovider tests

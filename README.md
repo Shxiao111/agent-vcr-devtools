@@ -22,7 +22,7 @@
 | 双协议透明代理 | 只需把 `OPENAI_BASE_URL` / `ANTHROPIC_BASE_URL` 指向代理；SSE 采用 Tee 零拷贝透传（字节先给客户端，再旁路重组），分片 `tool_calls` / `input_json_delta` / `thinking` 完整重组 |
 | MCP 拦截 | `agentvcr mcp-stdio -- <server cmd>` 包装 stdio server；`--mcp-upstream name=url` 反代 Streamable HTTP；按 JSON-RPC id 配对；server 往 stdout 打日志记为 `STDIO_POLLUTION` 告警而不是让客户端崩溃 |
 | 落盘前脱敏 | 所有步骤（含原始 SSE 块）写盘前经过 Redactor：Authorization/Cookie 头、API Key/Bearer/JWT/云厂商 token 正则、敏感字段名 |
-| 三级容错匹配 | Strict 哈希 → Canonical 归一化（去易变字段、键排序、UUID/时间戳掩码）→ 模糊匹配（同工具名 + 逐消息相似度下限）；Occurrence 游标保证连续同名调用按顺序取到第 1、第 2 次录制；未命中输出字段级 Diff |
+| 三级容错匹配 | Strict 哈希 → Canonical 归一化（去易变字段、键排序、UUID/时间戳掩码）→ 模糊匹配（同工具名 + 逐消息相似度下限 + 数字与否定词必须一致，`42`→`43`、`do`→`do not`、加/删“不”都不会命中旧录音）；Occurrence 游标保证连续同名调用按顺序取到第 1、第 2 次录制；未命中输出字段级 Diff |
 | 写工具隔离 | 离线回放永不访问上游；写工具（`send_*`/`db_insert`/`delete_*`… 或 `--write-tool` 指定）未命中时返回 blocked 桩；Fork 中写工具默认冻结 |
 | 双层 Fork | 见下节，边界明确 |
 | 诊断 | L1：重复同参死循环、参数 Schema 违规、未处理工具错误、空/截断响应、STDIO_POLLUTION、Token 突增、超步数、幻觉工具名（MAST 标签）；L2：按 L1 锚点压缩轨迹后交给任意 OpenAI 兼容模型归因 |
@@ -145,23 +145,27 @@ L2 归因与 LLM Judge 使用任意 OpenAI 兼容端点：`AGENTVCR_L2_BASE_URL`
 
 ## 基准实测（`eval/run_benchmarks.py`，结果归档于 `eval/results/`）
 
-全部在本机（Windows 11）实测完成（`exp1`/`exp2`/`exp4` 用本地 mock LLM 与 Docker，`exp3` 的 LLM 两组用 `gemini-4-hydrogen-high` 实测，无估填）。
+全部在本机（Windows 11）实测完成（`exp1`/`exp2`/`exp4`/`exp5` 用本地 mock LLM 与 Docker，`exp3` 的 LLM 两组用 `gemini-4-hydrogen-high` 实测，无估填）。
 
 | 实验 | 结果 |
 |---|---|
 | **exp1 代理开销**（`exp1_perf/`） | Record 模式附加 TTFT p50：并发 1 / 10 / 30 = **+1.2 / +6.2 / +3.9 ms**（P95 +1.0 / +5.3 / +15.3 ms；p50 三档均 < 15 ms）；MCP stdio RTT p50 0.61 → 2.43 ms；代理 RSS 空闲 60.6 MB / 峰值 77.6 MB；`agentvcr ui` 冷启动 **1.69 s**、**66.2 MB**；对比 **Langfuse 官方 Docker 栈（`v4.97.0`，7 容器）**：冷启动 **27.56 s**（本平台快 **16.3×**）、空闲总内存 **1,949.2 MiB / ~1.90 GiB**（本平台省 **~29×**） |
-| **exp2 匹配与写隔离**（`exp2_matcher/`） | 30 个场景（3 条录制 × 10 种扰动）：命中率 Strict 41.0% → Canonical 83.0% → 三级+游标 **100%**；Prompt 微调命中 0% / 0% / **100%**；错步命中 0；语义变化误命中 0/41；agentvcr 实际写泄漏 **0/70 = 0%** |
+| **exp2 匹配与写隔离**（`exp2_matcher/`） | 30 个场景（3 条录制 × 10 种扰动）：命中率 Strict 41.0% → Canonical 83.0% → 三级+游标 **100%**；Prompt 微调命中 0% / 0% / **100%**；错步命中 0；P10（整句换任务）误命中 0/41；agentvcr 实际写泄漏 **0/70 = 0%** |
 | **exp3 故障诊断**（`exp3_diagnose/`） | 99 条公开轨迹（Who&When 80 + MAST 19，实测模型 `gemini-4-hydrogen-high`，0 报错）：纯 L1（0 token、4.10 ms/条）Top-1 **12.5%**（随机 7.8%）、Hit@3 27.5%、Macro-F1 0.072；原始 JSON 直喂 LLM Top-1 **36.2%**、责任 Agent **50.0%**、Macro-F1 **0.202**（实测总计 23,083 token/条）；**L1 锚点压缩 + L2** Top-1 **32.5%**、责任 Agent **51.2%**、Macro-F1 **0.183**，输入估算 **−89%**、实测总 token **−69%**（7,253 token/条） |
 | **exp4 调试效率**（`exp4_mttr/`） | 10 个注入缺陷任务 × 5 轮修复 × pass^3：Fork 对比全量重跑，Token **−16%**、真实 LLM 调用 −34%、真实工具执行 **−83%**、真实写副作用 −87%、单 Bug 机器时间 68.6 → 52.0 s（−24%）；两组最终都达到 pass^3 = 100% |
+| **exp5 模糊匹配阈值扫描**（`exp5_matcher_sweep/`） | `threshold` 0.6–0.95 × `MSG_FLOOR` 0–0.9 共 56 组，数字/否定保护开与关各一遍。默认 0.8 / 0.5 下，数字或否定词改动的难负样本误命中 **88/95 → 0/95**；P1–P9 召回保持 429/429，构造的良性改写 31/32。保护范围之外的改动（反义词、人名、数字单词等）仍误命中 **15/15** |
 
 如何读这些数字：
 - exp3：公开数据是纯消息日志（无结构化工具调用 JSON），因此纯 L1 仅能用文本启发式；加上 L2 后 Top-1 跃升至 32.5%、责任 Agent 达 51.2%（反超全量 JSON），同时实测总 token 下降 69%。
+- exp5：只调阈值解决不了数字/否定问题，关掉保护时最严的 0.95 / 0.9 仍误命中 27/95，而良性改写召回只剩 7/32。默认值保持 0.8 / 0.5：降到 0.75 时 P10 出现 2/41 误命中，升到 0.85 时良性改写召回降到 26/32。难负样本与保护规则出自同一作者，0/95 只说明已覆盖的写法有效，不是真实流量上的误命中率。
 - exp4：根因在 17 步中的第 11 步，越靠后的步骤上下文越长，所以 Token 降幅小于调用次数的降幅。MTTR 是 mock 下的机器时间，不含人工阅读时间。
 
-复现：`uv run python eval/run_benchmarks.py exp1 exp2 exp3 exp4`（exp3 需先 `uv run python eval/prepare_datasets.py`）。
+复现：`uv run python eval/run_benchmarks.py exp1 exp2 exp3 exp4 exp5`（exp3 需先 `uv run python eval/prepare_datasets.py`）。
 
 ## 已知限制
 
+- 模糊匹配按词面比较，不理解语义。数字和中英文否定词有硬保护，但反义词（enable→disable）、人名或环境名（staging→production）、数字单词（three→four）、时间单位（3 days→3 weeks）和 MCP 参数改名（`limit`→`offset`）仍可能命中旧录音。工具 schema 与采样参数里的改动也不在保护范围内。
+- 数字保护宁可多报未命中：system prompt 里写了当天日期（如 `2026-12-24`）的 Agent，隔天回放会未命中，需要固定日期或重录。完整 ISO 时间戳和 UUID 按易变字段掩码，不受影响，因此只改它们也不会触发未命中。
 - 公开数据集（Who&When / MAST）是消息日志，没有结构化工具调用，纯 L1 只能用文本启发式，根因步准确率仅略高于基线（搭配 L2 后 Top-1 升至 32.5%、责任 Agent 达 51.2%）。
 - MCP Streamable HTTP：POST 的 SSE 响应边转发边录制，GET 流、DELETE 与 JSON-RPC batch 都会代理。GET 流里 server 主动发出的消息只转发、不录制，所以离线回放时 GET 返回 405（规范允许）。batch 成员逐条转发上游。
 - Standalone Fork 按父轨迹录到的 `tools/list` / `tools/call` 建立 tool→server 映射；没见过的工具会对各 server 实时发 `tools/list` 查找。两个 server 暴露同名工具时取先录到的那个。
@@ -171,6 +175,6 @@ L2 归因与 LLM Judge 使用任意 OpenAI 兼容端点：`AGENTVCR_L2_BASE_URL`
 
 ```bash
 uv run pytest -q -p no:cacheprovider tests      # 单元 + 端到端
-cd web && npm run build
+cd web && npm run build                         # 含 tsc 类型检查；以上两步即 CI（.github/workflows/ci.yml）的内容
 node eval/ui_smoke.mjs http://127.0.0.1:8800/ 9222 out/   # 无头 Chrome UI 冒烟（先起 agentvcr ui 与 chrome --headless=new --remote-debugging-port=9222）
 ```

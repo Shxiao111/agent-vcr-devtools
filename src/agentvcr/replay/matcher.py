@@ -3,7 +3,8 @@
   L1 strict     xxh3 hash of the request exactly as sent (key order included)
   L2 canonical  volatile fields stripped (user/metadata/timestamps/request ids/tool-call ids), UUIDs and
                 ISO timestamps inside strings masked, keys sorted recursively
-  L3 fuzzy      same endpoint (+ same tool name for MCP), token-Jaccard similarity >= threshold
+  L3 fuzzy      same endpoint (+ same tool name for MCP), token-Jaccard similarity >= threshold, and the same
+                numbers and negations: `42` -> `43` or `do` -> `do not` is a miss however similar the rest is
 
 Every recorded entry can be consumed once, in recording order (the occurrence cursor): two identical
 `read_file(notes.md)` calls get the 1st and then the 2nd recording, never the 1st twice.
@@ -11,7 +12,10 @@ A miss returns the closest candidate and a precise field-level diff.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -30,6 +34,15 @@ _UUID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}
 _TS = re.compile(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?")
 _CALLID = re.compile(r"\b(?:call|toolu|chatcmpl|msg|fc|resp)_[A-Za-z0-9]{6,}\b")
 _TOKEN = re.compile(r"\w+")
+_NOT = re.compile(r"(?<=[a-z])n['’]t\b|(?<=\bcan)not\b|(?<=\b(?:do|ca|wo))nt\b", re.A)  # don't / cannot / dont -> "... not"
+# shortcut: literal digits and a fixed EN/ZH negation list only; antonyms, names, number words and most units still pass, add an
+# embedding or LLM check if those matter
+_CRITICAL = re.compile(
+    r"(?:(?<!\w)[-−])?[$€£¥]?(?<!\w)[a-z_]*\d\w*(?:[.,:]\d\w*)*%?"  # 42  -5  $1,200.50  10:30  v2  50%
+    r"(?:\s*(?:[百千万萬亿億]|(?:thousand|million|billion|[kmgt]i?b|usd|eur|gbp|jpy|cny|rmb|am|pm)\b))?"  # 100万  5 GB  9 am
+    r"|\b(?:true|false)\b"
+    r"|\b(?:not?|never|none|nor|neither|nothing|nobody|without)\b(?:\s+\w+)?"  # with the word it negates
+    r"|(?:[不未无無没沒勿莫禁]|非(?!常)|(?<![特分类類级級个個区區识識性差鉴辨])别(?![人名的]))[\u4e00-\u9fff]{0,2}", re.A)
 
 
 def _mask(s: str) -> str:
@@ -92,12 +105,43 @@ def shape(req: Any) -> tuple:
     return (len(inp),) if isinstance(inp, list) else ()
 
 
-def _msg_tokens(req: Any) -> list[set[str]]:
-    """Per-message token sets (system + each message/input item), aligned by position (shape() guarantees same length)."""
+def _msg_parts(req: Any) -> list:
+    """System + each message/input item, aligned by position (shape() guarantees same length)."""
     if not isinstance(req, dict):
         return []
-    parts = [req.get("system"), req.get("instructions"), *(req.get("messages") or req.get("input") or [])]
-    return [_tokens(p, True) for p in parts if p]
+    return [p for p in (req.get("system"), req.get("instructions"), *(req.get("messages") or req.get("input") or [])) if p]
+
+
+def _msg_tokens(req: Any) -> list[set[str]]:
+    return [_tokens(p, True) for p in _msg_parts(req)]
+
+
+def _critical_in(obj: Any) -> list[str]:
+    if isinstance(obj, dict):
+        return [c for kv in obj.items() for x in kv for c in _critical_in(x)]
+    if isinstance(obj, list):
+        return [c for x in obj for c in _critical_in(x)]
+    s = "" if obj is None else str(obj)
+    if s[:1] in ("{", "["):  # JSON in a string (tool arguments / results): key order must not matter
+        try:
+            return _critical_in(canonicalize(json.loads(s, parse_float=str), False))
+        except (ValueError, RecursionError):
+            pass
+    text = _NOT.sub(" not", unicodedata.normalize("NFKC", s).lower())
+    return ["".join(m.split()) for m in _CRITICAL.findall(text)]
+
+
+def critical(req: Any, llm: bool) -> list[str]:
+    """Number and negation literals, in order. One changed digit or `not` barely moves a bag-of-words score but changes
+    the meaning, so fuzzy matching requires these to be equal. Covers messages (LLM) or arguments (MCP), not tool schemas
+    or sampling parameters."""
+    if llm:
+        return _critical_in(canonicalize(_msg_parts(req) or req))
+    if isinstance(req, dict) and req.get("method") == "initialize":
+        return []  # handshake: client/protocol version numbers carry no task meaning
+    if isinstance(req, dict) and req.get("method") == "tools/call":
+        req = (req.get("params") or {}).get("arguments") or {}
+    return _critical_in(canonicalize(req, False))
 
 
 def jaccard(a: set[str], b: set[str]) -> float:
@@ -120,7 +164,9 @@ def json_diff(a: Any, b: Any, path: str = "$", out: list | None = None, limit: i
         for i, (x, y) in enumerate(zip(a, b)):
             json_diff(x, y, f"{path}[{i}]", out, limit)
     elif a != b:
-        short = lambda v: v[:200] + "…" if isinstance(v, str) and len(v) > 200 else v  # noqa: E731
+        i = max(0, len(os.path.commonprefix([a, b])) - 80) if isinstance(a, str) and isinstance(b, str) else 0
+        # long strings: show the 200 characters around the first difference
+        short = lambda v: "…" * (i > 0) + v[i:i + 200] + "…" * (len(v) > i + 200) if isinstance(v, str) and len(v) > 200 else v  # noqa: E731
         out.append({"path": path, "recorded": short(a), "live": short(b)})
     return out
 
@@ -155,6 +201,7 @@ class Matcher:
         self._canon: dict[tuple, list[Entry]] = {}
         self._tok: dict[str, set[str]] = {}
         self._mtok: dict[str, list[set[str]]] = {}
+        self._crit: dict[str, list[str]] = {}
         for e in self.entries:
             llm = e.kind == "llm"
             self._strict.setdefault((e.kind, e.endpoint, strict_key(e.request)), []).append(e)
@@ -181,6 +228,11 @@ class Matcher:
         rec = self._mtok[e.id]
         return len(rec) == len(live) and all(jaccard(a, b) >= MSG_FLOOR for a, b in zip(live, rec))
 
+    def _same_critical(self, live: list[str], e: Entry) -> bool:
+        if e.id not in self._crit:
+            self._crit[e.id] = critical(e.request, e.kind == "llm")
+        return self._crit[e.id] == live
+
     def match(self, kind: str, endpoint: str, request: Any, consume: bool = True) -> MatchResult:
         llm = kind == "llm"
         hit: Entry | None = None
@@ -200,6 +252,7 @@ class Matcher:
         if not hit and "fuzzy" in self.levels and cands:
             live = _tokens(request, llm)
             live_msgs = _msg_tokens(request) if llm else []
+            live_crit = critical(request, llm)
             best, best_s = None, -1.0
             for e in cands:
                 if e.id in self.consumed and not self.allow_repeat:
@@ -207,7 +260,7 @@ class Matcher:
                 if llm and not self._msgs_close(live_msgs, e):
                     continue
                 s = jaccard(live, self._toks(e))
-                if s > best_s:  # strict '>' keeps the earliest among ties (occurrence order)
+                if s > best_s and self._same_critical(live_crit, e):  # strict '>' keeps the earliest among ties (occurrence order)
                     best, best_s = e, s
             if best is not None and best_s >= self.threshold:
                 hit, level, score = best, "fuzzy", best_s
